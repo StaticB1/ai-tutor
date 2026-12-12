@@ -2,9 +2,11 @@
 
 ## Status
 **Overall:** live
-**Last Updated:** 2026-11-13 17:53 KST
+**Last Updated:** 2026-12-12 KST
 
 **Hosting (since 2026-11-13):** moved from Vercel to Statotech's own server in Frankfurt. A push to `main` deploys it: the server builds the new version and keeps the old one if the build or its health check fails. Vercel deploy steps elsewhere in this file no longer apply.
+
+**2026-12-11:** dependency security fix only (cross-spawn raised in the lock file, GitHub alert); no change to what the product does. Live and answering 200 on 2026-12-12.
 
 ---
 
