@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Icon, SubjectIcon } from "./icons";
 import { store, useStore } from "@/lib/client/store";
+import { progressShareText, shareText } from "@/lib/share-text";
 
 interface Meta {
   id: string;
@@ -141,15 +142,37 @@ export function ProgressView({ items, subjects }: { items: Meta[]; subjects: str
         )}
       </section>
 
-      <button
-        type="button"
-        className="btn btn-secondary btn-sm"
-        onClick={() => {
-          if (window.confirm("Clear all your progress on this device? This cannot be undone.")) store.resetAll();
-        }}
-      >
-        <Icon.refresh size={15} /> Clear my progress
-      </button>
+      <div className="flex flex-wrap gap-2">
+        {done.length > 0 && (
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() =>
+              shareText(
+                progressShareText({
+                  done: done.map((f) => ({ ...f, topic: items.find((i) => i.id === f.itemId)?.topic ?? f.itemId })),
+                  total: items.length,
+                  points,
+                  noHint,
+                  streak,
+                  url: window.location.origin,
+                }),
+              )
+            }
+          >
+            <Icon.share size={15} /> Share my progress
+          </button>
+        )}
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => {
+            if (window.confirm("Clear all your progress on this device? This cannot be undone.")) store.resetAll();
+          }}
+        >
+          <Icon.refresh size={15} /> Clear my progress
+        </button>
+      </div>
     </div>
   );
 }

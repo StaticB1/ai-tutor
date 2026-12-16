@@ -43,6 +43,7 @@ export const Icon = {
   chart: (p: P) => <Svg {...p}><path d="M3 3v18h18" /><path d="M8 17v-5M13 17V8M18 17v-9" /></Svg>,
   clipboard: (p: P) => <Svg {...p}><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M9 12h6M9 16h4" /></Svg>,
   printer: (p: P) => <Svg {...p}><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></Svg>,
+  share: (p: P) => <Svg {...p}><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z" /><path d="M9 10h6M9 14h4" /></Svg>,
   close: (p: P) => <Svg {...p}><path d="M18 6 6 18M6 6l12 12" /></Svg>,
   chevronDown: (p: P) => <Svg {...p}><path d="m6 9 6 6 6-6" /></Svg>,
   info: (p: P) => <Svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 16v-4M12 8h.01" /></Svg>,

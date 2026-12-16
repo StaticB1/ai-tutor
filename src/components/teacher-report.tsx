@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
+import { reportShareText, shareText } from "@/lib/share-text";
 
 interface Report {
   facts: { label: string; value: string }[];
@@ -113,6 +114,26 @@ export function TeacherReport({
         <div className="flex flex-wrap gap-2 no-print">
           <button type="button" className="btn btn-sm" onClick={() => window.print()} disabled={!report}>
             <Icon.printer size={16} /> Print or save as PDF
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            disabled={!report}
+            onClick={() =>
+              report &&
+              shareText(
+                reportShareText({
+                  title,
+                  subtitle,
+                  facts: report.facts,
+                  summary: report.summary,
+                  misconceptions: report.misconceptions,
+                  url: window.location.origin + window.location.pathname,
+                }),
+              )
+            }
+          >
+            <Icon.share size={16} /> Send on WhatsApp
           </button>
           <button type="button" className="btn btn-secondary btn-sm" onClick={onClose}>
             Close
