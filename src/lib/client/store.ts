@@ -11,6 +11,8 @@ export interface Prefs {
   text: "normal" | "large";
   readAloud: boolean;
   welcomed: boolean;
+  /** Low data: no illustrations and no natural voice (the phone's own voice still works). */
+  lowData: boolean;
 }
 
 export interface SavedLine {
@@ -52,7 +54,7 @@ const FINISHED = "tutor.finished.v1";
 const ACTIVITY = "tutor.activity.v1"; // dates (YYYY-MM-DD) the learner sent a message
 const CHANGED = "tutor-store-changed";
 
-const DEFAULT_PREFS: Prefs = { theme: "system", text: "normal", readAloud: false, welcomed: false };
+const DEFAULT_PREFS: Prefs = { theme: "system", text: "normal", readAloud: false, welcomed: false, lowData: false };
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -145,6 +147,7 @@ export function applyPrefs(p: Prefs) {
   const dark = p.theme === "dark" || (p.theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   root.dataset.theme = dark ? "dark" : "light";
   root.dataset.text = p.text;
+  root.dataset.lowdata = p.lowData ? "on" : "off";
 }
 
 /** Re-render when anything in the store changes (this tab or another). `null` until mounted, so server and client markup match. */
@@ -165,4 +168,4 @@ export function useStore<T>(select: () => T): T | null {
 }
 
 /** Runs before first paint (inlined in <head>) so a dark-mode learner never sees a white flash. */
-export const PREFS_BOOT_SCRIPT = `try{var p=JSON.parse(localStorage.getItem("${PREFS}")||"{}");var t=p.theme||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";document.documentElement.dataset.text=p.text||"normal";}catch(e){}`;
+export const PREFS_BOOT_SCRIPT = `try{var p=JSON.parse(localStorage.getItem("${PREFS}")||"{}");var t=p.theme||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";document.documentElement.dataset.text=p.text||"normal";document.documentElement.dataset.lowdata=p.lowData?"on":"off";}catch(e){}`;

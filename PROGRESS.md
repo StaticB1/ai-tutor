@@ -2,9 +2,11 @@
 
 ## Status
 **Overall:** live
-**Last Updated:** 2026-12-12 KST
+**Last Updated:** 2026-12-16 KST
 
 **Hosting (since 2026-11-13):** moved from Vercel to Statotech's own server in Frankfurt. A push to `main` deploys it: the server builds the new version and keeps the old one if the build or its health check fails. Vercel deploy steps elsewhere in this file no longer apply.
+
+**2026-12-16:** installs on the phone and opens without signal (order o1188). After the first visit the question list, every question page, My progress and How it works open offline with the learner's saved work; sending with no connection shows "No connection. Your work is saved; send when you are back online." and keeps the typed message. New "Low data" setting: no pictures, no natural voice (the phone's own voice still reads).
 
 **2026-12-11:** dependency security fix only (cross-spawn raised in the lock file, GitHub alert); no change to what the product does. Live and answering 200 on 2026-12-12.
 
@@ -16,6 +18,7 @@
 ---
 
 ## Recently Completed
+- 2026-12-16: Install and offline (o1188). Web app manifest (src/app/manifest.ts, icons from src/app/icon.svg) and a service worker at /sw.js (src/app/sw.js/route.ts, built once per deploy so its version changes with every deploy). Pages network first with a 4-second fallback to the saved copy, built files and pictures saved copy first, /api/* never cached. Pictures are only saved when Low data is off. Tested at 390 px: offline home, question, progress and How it works open; offline send keeps the text; Chrome's install check finds no errors; a rebuild replaces the saved version and keeps the saved pictures.
 - 2026-10-30: Submitted to the hackathon. Demo video (2:54) on the Statotech Systems YouTube channel; Devpost entry with write-up, gallery and feedback for Nebius and NVIDIA.
 - 2026-10-30: The tutor's voice is ElevenLabs Flash (voice Lily, Starter plan with a commercial licence), then Murf, then the phone's voice; Cartesia (Free plan, non-commercial) is out of the chain. Fixed talk-mode lines are kept by the CDN for 30 days.
 - 2026-10-28: Security update of the web framework, Next.js 16.2.6 to 16.4.2 (with its CSS and image libraries). The library check on the AI Tutor had 1 critical and 2 high findings; now none (1 low remains in KaTeX, whose fix is a major version). 16.4.3 is not used yet: it is under 7 days old.

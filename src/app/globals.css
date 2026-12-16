@@ -58,6 +58,8 @@
 
 /* Larger text, for younger learners and small screens. */
 html[data-text="large"] { font-size: 112.5%; }
+/* Low data: illustrations are hidden, and every one is loading="lazy", so a hidden one is never fetched. */
+html[data-lowdata="on"] .illus { display: none !important; }
 
 /* Element defaults sit in the base layer so component classes (.btn on an <a>) win over them. */
 @layer base {

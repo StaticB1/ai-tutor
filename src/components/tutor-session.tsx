@@ -20,6 +20,10 @@ interface Meta {
 }
 
 const MAX_CHARS = 1200;
+const OFFLINE = "No connection. Your work is saved; send when you are back online.";
+
+/** A fetch that failed because there is no connection, rather than an answer from our server. */
+class Offline extends Error {}
 const GREETING = "Hello. Have a go at the question, or tell me where you would start. I'll help with questions and hints. If you get really stuck, the full answer opens once you've tried every hint.";
 
 /** Short messages that are clearly a line of working ("3x − 12 = 2x + 5") are set in the maths face. */
@@ -52,6 +56,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const [errorText, setErrorText] = useState<string | null>(null);
+  const [offline, setOffline] = useState(false);
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
   const [popFrom, setPopFrom] = useState<number | null>(null);
   const [reportOpen, setReportOpen] = useState(false);
@@ -66,6 +71,16 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
   const endRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => () => stopSpeaking(), []);
+
+  // Clear the "No connection" line as soon as the phone is back online, so the learner can send.
+  useEffect(() => {
+    const back = () => {
+      setOffline(false);
+      setErrorText((t) => (t === OFFLINE ? null : t));
+    };
+    window.addEventListener("online", back);
+    return () => window.removeEventListener("online", back);
+  }, []);
 
   // Save after every change, so a refresh or a dropped connection loses nothing.
   useEffect(() => {
@@ -120,17 +135,22 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
     setBusy(true);
     setFailed(null);
     setErrorText(null);
+    setOffline(false);
     setQuestionOpen(false);
     const history = lines.map(({ role, text }) => ({ role, text }));
     setLines((l) => [...l, { role: "learner", text: message }]);
     scrollDown();
     store.noteActivity();
     try {
+      if (navigator.onLine === false) throw new Offline();
       const res = await fetch("/api/turn", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ itemId: item.id, token, message, history, action }),
         signal: ctrl.signal,
+      }).catch((e) => {
+        if (ctrl.signal.aborted) throw e;
+        throw new Offline();
       });
       const data = await res.json().catch(() => ({}));
       if (ctrl.signal.aborted) throw new Error("cancelled");
@@ -174,7 +194,9 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
       setLines((l) => l.slice(0, -1));
       if (ctrl.signal.aborted) return;
       setFailed(message);
-      setErrorText(e instanceof Error ? e.message : "Something went wrong.");
+      const noConnection = e instanceof Offline;
+      setOffline(noConnection);
+      setErrorText(noConnection ? OFFLINE : e instanceof Error ? e.message : "Something went wrong.");
       composer.current?.setText(message);
     } finally {
       setBusy(false);
@@ -238,7 +260,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
       {/* Phones: once the chat starts, a slim bar keeps the topic and points in view. */}
       {learnerCount > 0 && (
         <div className="lg:hidden sticky top-16 z-20 -mx-4 px-4 py-2.5 bg-paper backdrop-blur-md border-b border-line flex items-center gap-3 no-print -mt-6">
-          <img src={item.art} alt="" width={36} height={36} className="h-9 w-9 rounded-xl art-tile object-contain p-0.5" />
+          <img src={item.art} alt="" width={36} height={36} className="illus h-9 w-9 rounded-xl art-tile object-contain p-0.5" loading="lazy" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold truncate">{item.topic}</p>
             <div className="mt-1.5 flex items-center gap-2">
@@ -265,8 +287,8 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
         {/* Question */}
         <section className="card p-5 sm:p-6 lg:p-7 flex flex-col lg:overflow-y-auto" aria-labelledby="q-title">
           <div className="flex lg:flex-col gap-4 lg:gap-6">
-            <div className="art-tile rounded-2xl shrink-0 w-24 h-24 sm:w-28 sm:h-28 lg:w-full lg:h-52 flex items-center justify-center lg:bg-transparent!">
-              <img src={item.art} alt="" width={220} height={220} className="h-full w-auto max-w-[70%] object-contain p-1.5 lg:p-0" />
+            <div className="illus art-tile rounded-2xl shrink-0 w-24 h-24 sm:w-28 sm:h-28 lg:w-full lg:h-52 flex items-center justify-center lg:bg-transparent!">
+              <img src={item.art} alt="" width={220} height={220} className="h-full w-auto max-w-[70%] object-contain p-1.5 lg:p-0" loading="lazy" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="eyebrow">
@@ -354,7 +376,12 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
               )}
             </div>
 
-            {errorText && (
+            {errorText && offline && (
+              <p role="status" className="panel-tint p-4 text-sm font-medium flex items-center gap-2">
+                <Icon.info size={16} className="shrink-0" /> {errorText}
+              </p>
+            )}
+            {errorText && !offline && (
               <div role="alert" className="panel-tint p-4 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-medium">{errorText}</p>
                 {failed && (
@@ -444,7 +471,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
           <div className="absolute right-6 left-0 top-10 bottom-6 rounded-[28px] bg-tint-2/70" aria-hidden="true" />
           {/* The frame reaches above the band so her head breaks the top edge; it clips the chair and legs at the bottom. */}
           <div className="absolute -top-12 bottom-0 -left-[6%] right-0 overflow-hidden rounded-br-[24px]">
-            <img src="/illustrations/hero.webp" alt="" width={700} height={565} className="absolute right-0 -bottom-[22%] w-[108%] max-w-none h-auto mix-blend-multiply dark:mix-blend-normal" loading="lazy" />
+            <img src="/illustrations/hero.webp" alt="" width={700} height={565} className="illus absolute right-0 -bottom-[22%] w-[108%] max-w-none h-auto mix-blend-multiply dark:mix-blend-normal" loading="lazy" />
           </div>
         </div>
       </section>
@@ -530,7 +557,8 @@ function Finished({
             alt=""
             width={180}
             height={135}
-            className="w-[160px] h-auto self-center sm:self-auto mix-blend-multiply dark:mix-blend-normal"
+            className="illus w-[160px] h-auto self-center sm:self-auto mix-blend-multiply dark:mix-blend-normal"
+            loading="lazy"
           />
           <div>
             <h2 id="done-title" className="text-[1.8rem] tracking-[-0.04em] font-extrabold text-navy">

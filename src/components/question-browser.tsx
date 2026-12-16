@@ -144,7 +144,7 @@ export function QuestionBrowser({ items, subjects, levels }: { items: BrowserIte
               <li key={i.id}>
                 <Link href={`/tutor/${i.id}`} className="card card-link flex flex-col h-full no-underline text-ink overflow-hidden">
                   <div className="relative flex items-center justify-center h-48 sm:h-56 px-8 pt-7 pb-1">
-                    <img src={i.art} alt="" width={240} height={240} className="h-full w-auto max-w-[80%] object-contain" loading="lazy" decoding="async" />
+                    <img src={i.art} alt="" width={240} height={240} className="illus h-full w-auto max-w-[80%] object-contain" loading="lazy" decoding="async" />
                     {done && (
                       <span className="status status-done absolute right-4 top-4 inline-flex items-center gap-1">
                         <Icon.check size={12} /> Done

@@ -34,7 +34,7 @@ export function LearnerDashboard({ items }: { items: ItemMeta[] }) {
     <div className="space-y-3">
       {latest && latestItem && (
         <Link href={`/tutor/${latestItem.id}`} className="card card-link p-3 sm:p-4 flex items-center gap-4 no-underline text-ink">
-          <span className="art-tile rounded-xl shrink-0 overflow-hidden">
+          <span className="illus art-tile rounded-xl shrink-0 overflow-hidden">
             <img src={latestItem.art} alt="" width={56} height={56} className="h-14 w-14" loading="lazy" />
           </span>
           <span className="flex-1 min-w-0">

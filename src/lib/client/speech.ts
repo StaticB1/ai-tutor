@@ -1,6 +1,7 @@
 "use client";
 
 import { mathsToWords } from "@/lib/speech-text";
+import { store } from "@/lib/client/store";
 import type { Line } from "@/lib/talk-lines";
 
 // Read-aloud with the device's own voice (Web Speech API): free, offline on most phones, and
@@ -36,6 +37,8 @@ let skipServerUntil = 0;
  */
 async function naturalVoice(line: Line): Promise<Blob | null> {
   if (Date.now() < skipServerUntil) return null;
+  // Low data, or no connection: the phone's own voice, with nothing downloaded.
+  if (store.prefs().lowData || (typeof navigator !== "undefined" && navigator.onLine === false)) return null;
   try {
     const res = line.key
       ? await fetch(`/api/speak?line=${encodeURIComponent(line.key)}`)

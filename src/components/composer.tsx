@@ -88,15 +88,20 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer({ bu
   function submit() {
     const t = text.trim();
     if (!t || busy || disabled) return;
-    onSend(t);
+    // Clear first: if the message cannot go (no connection), onSend puts it back in the box.
     setText("");
     setPhoto(null);
+    onSend(t);
   }
 
   // Photo of handwritten working: shrink it on the phone, have the vision model read it, and put
   // the reading in the box so the learner can fix anything misread before sending.
   async function readPhoto(file: File) {
     setPhoto({ state: "reading" });
+    if (navigator.onLine === false) {
+      setPhoto({ state: "error", message: "No connection. Take the photo again when you are back online." });
+      return;
+    }
 
     try {
       const image = await shrink(file);

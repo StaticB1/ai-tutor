@@ -107,6 +107,13 @@ export function SiteHeader() {
                   </span>
                   <input type="checkbox" className="h-5 w-5 accent-[var(--st-navy)]" checked={prefs.readAloud} onChange={(e) => set({ readAloud: e.target.checked })} />
                 </label>
+                <label className="flex items-center justify-between gap-3 text-sm cursor-pointer">
+                  <span>
+                    Low data
+                    <span className="block text-muted text-xs">No pictures, and replies are read in your device&apos;s own voice</span>
+                  </span>
+                  <input type="checkbox" className="h-5 w-5 accent-[var(--st-navy)]" checked={prefs.lowData} onChange={(e) => set({ lowData: e.target.checked })} />
+                </label>
               </div>
             )}
           </div>

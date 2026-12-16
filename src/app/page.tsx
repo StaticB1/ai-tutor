@@ -52,7 +52,8 @@ export default function Home() {
             alt="A learner in school uniform working through a maths question on her phone"
             width={560}
             height={452}
-            className="relative w-full h-auto mix-blend-multiply dark:mix-blend-normal dark:rounded-[32px]"
+            className="illus relative w-full h-auto mix-blend-multiply dark:mix-blend-normal dark:rounded-[32px]"
+            loading="lazy"
             fetchPriority="high"
             decoding="async"
           />
