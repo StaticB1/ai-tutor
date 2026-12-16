@@ -2,7 +2,7 @@
 
 ## Status
 **Overall:** live
-**Last Updated:** 2026-12-16 KST
+**Last Updated:** 2026-12-17 KST
 
 **Hosting (since 2026-11-13):** moved from Vercel to Statotech's own server in Frankfurt. A push to `main` deploys it: the server builds the new version and keeps the old one if the build or its health check fails. Vercel deploy steps elsewhere in this file no longer apply.
 
@@ -18,6 +18,7 @@
 ---
 
 ## Recently Completed
+- 2026-12-17: Send on WhatsApp. The teacher report has a "Send on WhatsApp" button beside "Print or save as PDF", and the progress page has "Share my progress". Each sends a short plain-text summary (points, hints, answer shown with help, summary and mistakes with maths in words, the question link), under 1,000 characters, through the phone's share sheet or wa.me. Nothing new is stored on the server (order o1187).
 - 2026-12-16: Install and offline (o1188). Web app manifest (src/app/manifest.ts, icons from src/app/icon.svg) and a service worker at /sw.js (src/app/sw.js/route.ts, built once per deploy so its version changes with every deploy). Pages network first with a 4-second fallback to the saved copy, built files and pictures saved copy first, /api/* never cached. Pictures are only saved when Low data is off. Tested at 390 px: offline home, question, progress and How it works open; offline send keeps the text; Chrome's install check finds no errors; a rebuild replaces the saved version and keeps the saved pictures.
 - 2026-10-30: Submitted to the hackathon. Demo video (2:54) on the Statotech Systems YouTube channel; Devpost entry with write-up, gallery and feedback for Nebius and NVIDIA.
 - 2026-10-30: The tutor's voice is ElevenLabs Flash (voice Lily, Starter plan with a commercial licence), then Murf, then the phone's voice; Cartesia (Free plan, non-commercial) is out of the chain. Fixed talk-mode lines are kept by the CDN for 30 days.
