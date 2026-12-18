@@ -16,19 +16,21 @@ const MONEY = "\u0001";
 export function plainText(text: string): string {
   return (
     text
-      .replace(/<[^>]*>/g, " ")
+      .replace(/\*\*?|__|`/g, "")
+      // money is not maths: keep US$3.40 and \$5 as written, so their $ never opens a maths span
+      .replace(/US\\?\$/g, `US${MONEY}`)
+      .replace(/\\\$/g, MONEY)
+      // maths first, before any tag is stripped: "$x < 3$ and $x > 1$" must not lose "< 3$ and $x >"
+      .replace(/\$\$?([^$]+)\$\$?/g, (_, m: string) => mathsToWords(`$${m.replace(/&lt;/g, "<").replace(/&gt;/g, ">")}$`))
+      .replaceAll(MONEY, "$")
+      // only real tags (<b>, </em>, <br/>), never a lone < or > in a sentence
+      .replace(/<\/?[a-z][^<>]*>/gi, " ")
       .replace(/&nbsp;/g, " ")
       .replace(/&lt;/g, "<")
       .replace(/&gt;/g, ">")
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'")
       .replace(/&amp;/g, "&")
-      .replace(/\*\*?|__|`/g, "")
-      // money is not maths: keep US$3.40 and \$5 as written, so their $ never opens a maths span
-      .replace(/US\\?\$/g, `US${MONEY}`)
-      .replace(/\\\$/g, MONEY)
-      .replace(/\$\$?([^$]+)\$\$?/g, (_, m: string) => mathsToWords(`$${m}$`))
-      .replaceAll(MONEY, "$")
       // any LaTeX left outside a maths span
       .replace(/\\[a-zA-Z]+/g, " ")
       .replace(/[{}\\]/g, "")

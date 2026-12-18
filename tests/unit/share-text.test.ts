@@ -28,6 +28,20 @@ describe("plainText", () => {
     expect(plainText("So 10% of US$34 is US$3.40.")).toBe("So 10% of US$34 is US$3.40.");
     expect(plainText("It costs \\$5 and $2x + 1$.")).toBe("It costs $5 and 2x plus 1.");
   });
+  it("keeps maths with < and > (o1299)", () => {
+    expect(plainText("Check $x < 3$ and $x > 1$")).toBe("Check x is less than 3 and x is greater than 1");
+    expect(plainText("$a \\le b$")).toBe("a is less than or equal to b");
+    expect(plainText("$a \\leq b$ and $c \\geq d$")).toBe("a is less than or equal to b and c is greater than or equal to d");
+    expect(plainText("$2 < x < 5$")).toBe("2 is less than x is less than 5");
+    expect(plainText("Is $x<y$ when $y>1$?")).toBe("Is x is less than y when y is greater than 1?");
+    expect(plainText("$x &lt; 3$")).toBe("x is less than 3");
+    expect(plainText("$x \\neq 0$")).toBe("x is not equal to 0");
+  });
+  it("keeps a lone < or > outside maths but still drops real tags", () => {
+    expect(plainText("<b>Bold</b> and <em class=\"k\">this</em><br/>end")).toBe("Bold and this end");
+    expect(plainText("Is 2 < 3 and 5 > 4?")).toBe("Is 2 < 3 and 5 > 4?");
+    expect(plainText("<p>Check $x < 3$</p>")).toBe("Check x is less than 3");
+  });
   it("decodes entities", () => {
     expect(plainText("a &lt; b &amp;&nbsp;c")).toBe("a < b & c");
   });
@@ -60,6 +74,11 @@ describe("reportShareText", () => {
     expect(t).not.toContain("Mistakes seen");
     expect(t.split("\n")).toHaveLength(7);
   });
+  it("keeps inequalities in the summary and mistakes", () => {
+    const t = reportShareText({ ...report, summary: "Check $x < 3$ and $x > 1$.", misconceptions: ["Read $2 < x < 5$ as $x < 2$."] });
+    expect(t).toContain("Check x is less than 3 and x is greater than 1.");
+    expect(t).toContain("- Read 2 is less than x is less than 5 as x is less than 2.");
+  });
 });
 
 describe("progressShareText", () => {
@@ -77,6 +96,10 @@ describe("progressShareText", () => {
     expect(t).toContain("Day in a row: 1");
     expect(t).toContain("- Percentages (Mathematics): 3/3 points, 1 hint");
     expect(t.endsWith("Try it: https://tutor.statotec.com")).toBe(true);
+  });
+  it("keeps an inequality in a topic", () => {
+    const t = progressShareText({ ...p, done: [{ ...p.done[0], topic: "Solving $2x + 1 > 7$" }] });
+    expect(t).toContain("- Solving 2x plus 1 is greater than 7 (Mathematics)");
   });
   it("stays under the cap with every question done", () => {
     const many = Array.from({ length: 21 }, (_, i) => ({ ...p.done[0], topic: `A rather long question topic number ${i}`, withHelp: true }));
