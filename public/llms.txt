@@ -1,0 +1,21 @@
+# AI Tutor
+
+> AI Tutor is a web tutor for school learners in Form 1 to 4, for any school subject, that gives hints, not answers: the learner works through a question step by step and the tutor guides them without handing over the solution.
+
+The learner chooses a question, answers in their own words, and gets a hint or a single worked step when they are stuck. Each question has a hidden mark scheme; the learner's work is checked against it one point at a time, and final answers in maths are checked by code, not by the AI. The program, not the AI, decides what happens next, and the full answer only opens once every hint and step has been used.
+
+Questions cover Mathematics, Physics, Combined Science, Computer Science, English Language, Geography, History and Principles of Accounting. It runs in the phone's browser with no app to install and no account to create. Progress is saved in the browser only, and messages are not stored. Large text, dark mode, reading aloud, a maths keypad, a talk mode and reading a photo of handwritten working are built in.
+
+It is built on NVIDIA Nemotron open models served by Nebius Token Factory, and every message is screened for safety first; a learner who writes about being hurt is pointed to a trusted adult and to Childline on 116. The code is open source under the MIT licence.
+
+## Pages
+
+- [Home](https://tutor.statotec.com/): choose a question by subject and form, and start working on it.
+- [How it works](https://tutor.statotec.com/how-it-works): the safety screen, marking against the mark scheme, the hints-first rule, privacy and the models used.
+- [My progress](https://tutor.statotec.com/progress): the learner's progress, saved on their own device only.
+- [Example question](https://tutor.statotec.com/tutor/maths-linear-equation): a Mathematics question on linear equations, worked through with the tutor.
+
+## About
+
+Made by Statotech Systems (https://statotec.com), Harare, Zimbabwe.
+Contact page: https://statotec.com/contact
