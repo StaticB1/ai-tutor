@@ -2,7 +2,8 @@ import katex from "katex";
 
 /**
  * Renders text to HTML on the server: $…$ inline and $$…$$ display maths via KaTeX, **bold**,
- * everything else escaped, blank lines as paragraphs. `\$` is a literal dollar sign (prices).
+ * everything else escaped, blank lines as paragraphs. `\$` is a literal dollar sign (prices),
+ * and so is the one in US$34: models often leave it bare, and two of them would swallow the words between as maths.
  * Rendering here means phones never download KaTeX's JavaScript. MathML is included so screen
  * readers can read the maths. Adapted from ZimSchool Learn.
  */
@@ -17,7 +18,7 @@ export function renderMaths(src: string): string {
 }
 
 export function renderInline(src: string): string {
-  const text = src.replace(/\\\$/g, DOLLAR);
+  const text = src.replace(/\\\$/g, DOLLAR).replace(/\bUS\$(?=\s?\d)/g, `US${DOLLAR}`);
   const out: string[] = [];
   const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
   let last = 0;

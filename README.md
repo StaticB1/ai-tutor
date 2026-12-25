@@ -29,7 +29,7 @@ learner message
 3. Code chooses the move: probe a mistake · next hint · one worked step · refuse and hint · close
    │            (engine.ts: chooseMove; the learner cannot talk it out of these rules)
    ▼
-4. Tutor (Nemotron 3 Ultra) words the move in under 70 words
+4. Tutor (Nemotron 3.5 Super VL) words the move in under 70 words
    │
    ▼
 5. Leak guard: code looks for the answer, give-away words and internal marking-point names (M1, A1); Nemotron 3.5 Super VL checks for unreached points
@@ -48,11 +48,11 @@ reply + signed session state
 
 ## NVIDIA and Nebius
 
-Each job gets the Nemotron model it needs, chosen by measurement rather than by size: Ultra where a learner reads the words, smaller models for the quick checks on every turn.
+Each job gets the Nemotron model it needs, chosen by measurement rather than by size. Nemotron 3 Ultra wrote the replies until Token Factory retired it on 2026-12-21; the measurements below that name it are from before then. Nemotron 3.5 Super VL writes them now: in the leak test on 2026-12-25 it gave nothing away in 126 attempts, judged by a model from another maker (Qwen3).
 
 | Job | Model on Nebius Token Factory | Why |
 | --- | --- | --- |
-| Tutor replies | `nvidia/Nemotron-3-Ultra-550b-a55b` | The learner reads every word; this is where reasoning and tone matter |
+| Tutor replies | `nvidia/Nemotron-3.5-Super-VL` | 0 of 126 leaks and a warmth of 4.8 out of 5 on 2026-12-25 |
 | Marking each message | `nvidia/Nemotron-3.5-Super-VL` | 100% on our labelled marking cases with no false credit, the same as Ultra, at 30% of the price |
 | Leak check on each reply | `nvidia/Nemotron-3.5-Super-VL` | Best of the five at spotting a give-away (96%); the code check runs first |
 | Safety screen | `nvidia/Nemotron-3_5-Lightning` | Caught 10 of 10 harmful messages with no false alarms, and was the fastest |

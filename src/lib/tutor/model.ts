@@ -20,11 +20,12 @@ export const MODELS = {
   lightning: "nvidia/Nemotron-3_5-Lightning",
 } as const;
 
-// Chosen by measurement (tests/live/routing, docs/eval/routing-2026-10-27.json): Ultra writes to the
-// learner; Super VL marks and checks replies (as accurate as Ultra on our labelled cases, at 30% of
+// Chosen by measurement (tests/live/routing, docs/eval/routing-2026-10-27.json). Token Factory retired
+// Ultra on 2026-12-21, so Super VL writes to the learner too (leak test 2026-12-25: 0 of 126 replies);
+// it also marks and checks replies (as accurate as Ultra on our labelled cases, at 30% of
 // the price); Lightning screens messages (caught 10 of 10 harmful ones with no false alarms, fastest).
 const DEFAULTS: Record<Role, string> = {
-  tutor: MODELS.ultra,
+  tutor: MODELS.superVl,
   marker: MODELS.superVl,
   checker: MODELS.superVl,
   safety: MODELS.lightning,

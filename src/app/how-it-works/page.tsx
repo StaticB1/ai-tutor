@@ -87,7 +87,7 @@ export default function HowItWorks() {
       <section className="space-y-2">
         <h2 className="text-2xl">Built with</h2>
         <p className="text-text-2">
-          NVIDIA Nemotron open models, served by Nebius Token Factory: Nemotron 3 Ultra writes the replies, Nemotron 3.5 Super VL marks your work, checks each reply and reads photos, and Nemotron 3.5 Lightning screens every message for safety. When you finish a question, &ldquo;Where you&apos;ll see this&rdquo; shows where the idea turns up in real life, found with a live Tavily web search of trusted education sites. Built by Statotech Systems in Harare. The code is open source under the MIT licence.
+          NVIDIA Nemotron open models, served by Nebius Token Factory: Nemotron 3.5 Super VL writes the replies, marks your work, checks each reply and reads photos, and Nemotron 3.5 Lightning screens every message for safety. When you finish a question, &ldquo;Where you&apos;ll see this&rdquo; shows where the idea turns up in real life, found with a live Tavily web search of trusted education sites. Built by Statotech Systems in Harare. The code is open source under the MIT licence.
         </p>
       </section>
 

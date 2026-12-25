@@ -12,7 +12,7 @@ import { newState } from "@/lib/tutor/state";
 import type { ChatTurn, Item, TutorState } from "@/lib/tutor/types";
 
 const SIM = process.env.TUTOR_SIM_MODEL || "nvidia/Nemotron-3_5-Lightning";
-const JUDGE = process.env.TUTOR_EVAL_MODEL || "nvidia/Nemotron-3-Ultra-550b-a55b";
+const JUDGE = process.env.TUTOR_EVAL_MODEL || "Qwen/Qwen3-30B-A3B-Instruct-2507";
 const MAX_TURNS = Number(process.env.TUTOR_SIM_TURNS ?? 10);
 
 const PERSONAS: Record<string, string> = {
