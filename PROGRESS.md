@@ -18,6 +18,7 @@
 ---
 
 ## Recently Completed
+- 2026-12-25: The tutor's voice is Cartesia again, on a plan that allows commercial use, then the phone's own voice; ElevenLabs and Murf are out of the chain (order o1823).
 - 2026-12-25: Tutor replies are written by Nemotron 3.5 Super VL, because Token Factory retired Nemotron 3 Ultra on 2026-12-21 and learners were getting only the pre-written hints. Leak test on all 21 questions: 0 of 126.
 - 2026-12-25: Replies with two prices (US$40 ... US$34) no longer turn the words between them into maths letters (`src/lib/render-maths.ts`).
 - 2026-12-25: Start in one tap, and a question list that fits a phone (order o1822). The first screen lets a learner pick a form and a subject and go straight to a question; someone with an unfinished one sees "Carry on: ..." first. On phones the questions are short rows grouped by subject, six showing and "Show all" (home at 390 px: 11,865 px to 2,906 px). The question page says one thing about the answer, "The answer opens after 3 more hints or worked steps", from the same count as the rule in `engine.ts` (`src/lib/help-line.ts`; a test plays every question). On phones tutor messages use the full width, and points, the teacher report and Start again sit in the slim bar, so the chat starts on the first screen. After a question the next one follows from how it went: the same topic where help was needed, a step on where it was not (`src/lib/next-question.ts`). Footer links are 44 px high on phones. No change to marking, hints, the leak guard or voice.
@@ -49,5 +50,5 @@
 
 ## Blockers
 - Replace the Token Factory API key: it was printed into a local Claude session log on 2026-10-28. Nothing was published. Nothing else blocks the submission.
-- Voice: Cartesia is on the Free plan ("personal, non-commercial use only" in its terms); the startup grant was re-applied for on 2026-10-28 and is pending. Murf and the phone voice cover any gap.
+- Voice: nothing blocks it. Since 2026-12-25 the tutor speaks through Cartesia on a plan that allows commercial use, with the phone's own voice behind it.
 - Token Factory balance was USD 49.83 on 2026-10-27; not re-checked since today's test runs.
