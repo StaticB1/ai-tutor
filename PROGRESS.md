@@ -18,6 +18,7 @@
 ---
 
 ## Recently Completed
+- 2026-12-25: Library updates: Next.js 16.4.2 to 16.5.3 and KaTeX 0.16.47 to 0.19.1, with their libraries; `npm audit` finds nothing. KaTeX 0.18 renamed some of its style names, so maths in a chat saved on a phone before the update is given the new names when it is opened (`src/lib/katex-classes.ts`) (order o1826).
 - 2026-12-25: The tutor's voice is Cartesia again, on a plan that allows commercial use, then the phone's own voice; ElevenLabs and Murf are out of the chain (order o1823).
 - 2026-12-25: Tutor replies are written by Nemotron 3.5 Super VL, because Token Factory retired Nemotron 3 Ultra on 2026-12-21 and learners were getting only the pre-written hints. Leak test on all 21 questions: 0 of 126.
 - 2026-12-25: Replies with two prices (US$40 ... US$34) no longer turn the words between them into maths letters (`src/lib/render-maths.ts`).

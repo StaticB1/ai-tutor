@@ -5,6 +5,7 @@
 // school machines), so every read and write is wrapped and the app works without it.
 
 import { useEffect, useState } from "react";
+import { currentKatexClasses } from "@/lib/katex-classes";
 
 export interface Prefs {
   theme: "system" | "light" | "dark";
@@ -82,7 +83,15 @@ export const store = {
     applyPrefs(store.prefs());
   },
 
-  session: (id: string): SavedSession | null => read<SavedSession | null>(SESSION(id), null),
+  session: (id: string): SavedSession | null => {
+    const s = read<SavedSession | null>(SESSION(id), null);
+    if (!s) return null;
+    return {
+      ...s,
+      lines: s.lines.map((l) => (l.html ? { ...l, html: currentKatexClasses(l.html) } : l)),
+      solution: s.solution?.map(currentKatexClasses) ?? null,
+    };
+  },
   saveSession: (s: SavedSession) => write(SESSION(s.itemId), { ...s, updatedAt: Date.now() }),
   clearSession: (id: string) => write(SESSION(id), null),
   /** Unfinished sessions with at least one message, newest first. */
