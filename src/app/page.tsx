@@ -5,6 +5,7 @@ import { renderInline } from "@/lib/render-maths";
 import { itemArt } from "@/lib/art";
 import { QuestionBrowser } from "@/components/question-browser";
 import { LearnerDashboard } from "@/components/learner-dashboard";
+import { StartPicker } from "@/components/start-picker";
 import { Icon } from "@/components/icons";
 
 const PROMISES = [
@@ -15,6 +16,7 @@ const PROMISES = [
 
 export default function Home() {
   const levels = Array.from(new Set(ITEMS.map((i) => i.level))).sort();
+  const subjectList = subjects();
   const browserItems = ITEMS.map((i) => ({
     id: i.id,
     subject: i.subject,
@@ -24,28 +26,31 @@ export default function Home() {
     art: itemArt(i),
     questionHtml: renderInline(i.question),
   }));
+  const pickerItems = ITEMS.map((i) => ({ id: i.id, subject: i.subject, level: i.level, topic: i.topic, marks: i.marks }));
 
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* Hero */}
-      <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-10 lg:gap-12 lg:min-h-[560px]">
-        <div className="space-y-6 min-w-0">
+      <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-8 lg:gap-12 lg:min-h-[560px]">
+        <div className="space-y-4 sm:space-y-6 min-w-0">
           <p className="eyebrow text-[0.85rem]!">Any subject · Form 1 to 4</p>
           <h1 className="text-[2.6rem] leading-[1.02] sm:text-[3.75rem] xl:text-[4.6rem] tracking-[-0.05em] font-extrabold text-ink">
             A tutor that <span className="block text-navy">helps you work&nbsp;it&nbsp;out.</span>
           </h1>
-          <p className="text-lg sm:text-[1.35rem] text-text-2 max-w-[30rem] leading-relaxed">Choose a question, try a step, and get a hint when you need one.</p>
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-2">
-            <a href="#questions" className="btn btn-lg h-[3.9rem]! px-8! text-[1.1rem]!">
-              Choose a question <Icon.arrowRight size={18} />
+          <p className="text-base sm:text-[1.35rem] text-text-2 max-w-[30rem] leading-relaxed text-balance">Pick a question and get a hint when you need one.</p>
+          <StartPicker items={pickerItems} levels={levels} subjects={subjectList} />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <a href="#questions" className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 decoration-2 decoration-navy/30 hover:decoration-navy">
+              See all questions
             </a>
-            <Link href="/how-it-works" className="text-[1.1rem] font-semibold underline underline-offset-[6px] decoration-2 decoration-navy/30 hover:decoration-navy">
+            <Link href="/how-it-works" className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 decoration-2 decoration-navy/30 hover:decoration-navy">
               How it works
             </Link>
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[660px] lg:-mr-4">
+        {/* The whole picture is hidden on Low data; its floating card would otherwise sit on the links above. */}
+        <div className="illus relative mx-auto w-full max-w-[660px] lg:-mr-4">
           <div className="absolute left-[7%] right-[3%] top-[9%] bottom-[3%] rounded-[32px] bg-gradient-to-br from-tint-2 to-tint-1" aria-hidden="true" />
           <img
             src="/illustrations/hero.webp"
@@ -94,9 +99,9 @@ export default function Home() {
         ))}
       </section>
 
-      <LearnerDashboard items={ITEMS.map((i) => ({ id: i.id, subject: i.subject, topic: i.topic, art: itemArt(i) }))} />
+      <LearnerDashboard />
 
-      <QuestionBrowser items={browserItems} subjects={subjects()} levels={levels} />
+      <QuestionBrowser items={browserItems} subjects={subjectList} levels={levels} />
     </div>
   );
 }

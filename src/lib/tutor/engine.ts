@@ -34,7 +34,7 @@ export function needed(item: Item): number {
 }
 
 /** Help still to come before the answer may be shown: unused hints plus unshown worked steps (never the last). */
-export function helpLeft(item: Item, state: TutorState): number {
+export function helpLeft(item: Item, state: Pick<TutorState, "hintLevel" | "stepsShown">): number {
   const hints = Math.max(0, item.hints.length - state.hintLevel);
   const steps = Math.max(0, item.workedSolution.length - 1 - state.stepsShown);
   return hints + steps;

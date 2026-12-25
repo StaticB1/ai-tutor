@@ -23,7 +23,7 @@ export default async function TutorPage({ params }: { params: Promise<{ id: stri
       key={item.id}
       item={publicItem(item)}
       questionHtml={renderMaths(item.question)}
-      all={ITEMS.map((i) => ({ id: i.id, subject: i.subject, topic: i.topic, art: itemArt(i) }))}
+      all={ITEMS.map((i) => ({ id: i.id, subject: i.subject, topic: i.topic, level: i.level, skill: i.skill, art: itemArt(i) }))}
     />
   );
 }

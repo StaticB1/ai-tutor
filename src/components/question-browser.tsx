@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Icon } from "./icons";
 import { store, useStore } from "@/lib/client/store";
+import { groupQuestions, spreadQuestions } from "@/lib/question-list";
 
 export interface BrowserItem {
   id: string;
@@ -29,6 +30,7 @@ export function QuestionBrowser({ items, subjects, levels }: { items: BrowserIte
   const [level, setLevel] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [hideDone, setHideDone] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const openIds = useMemo(() => new Set(open.map((s) => s.itemId)), [open]);
   const anyDone = Object.keys(finished).length > 0;
@@ -42,6 +44,8 @@ export function QuestionBrowser({ items, subjects, levels }: { items: BrowserIte
         (!q || `${i.subject} ${i.topic} ${i.level} ${i.questionHtml.replace(/<[^>]+>/g, " ")}`.toLowerCase().includes(q)),
     );
   }, [items, subject, level, query, hideDone, finished]);
+  const mobileShown = useMemo(() => (showAll ? shown : spreadQuestions(shown, subjects, 6)), [showAll, shown, subjects]);
+  const mobileGroups = useMemo(() => groupQuestions(mobileShown, subjects), [mobileShown, subjects]);
 
   function surprise() {
     const pool = items.filter((i) => !finished[i.id] && (!subject || i.subject === subject));
@@ -130,48 +134,85 @@ export function QuestionBrowser({ items, subjects, levels }: { items: BrowserIte
               setSubject(null);
               setLevel(null);
               setHideDone(false);
+              setShowAll(false);
             }}
           >
             Clear filters
           </button>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {shown.map((i) => {
-            const done = finished[i.id];
-            const going = !done && openIds.has(i.id);
-            return (
-              <li key={i.id}>
-                <Link href={`/tutor/${i.id}`} className="card card-link flex flex-col h-full no-underline text-ink overflow-hidden">
-                  <div className="relative flex items-center justify-center h-48 sm:h-56 px-8 pt-7 pb-1">
-                    <img src={i.art} alt="" width={240} height={240} className="illus h-full w-auto max-w-[80%] object-contain" loading="lazy" decoding="async" />
-                    {done && (
-                      <span className="status status-done absolute right-4 top-4 inline-flex items-center gap-1">
-                        <Icon.check size={12} /> Done
+        <>
+          <div className="sm:hidden space-y-5">
+            {mobileGroups.map((group) => (
+              <div key={group.subject} className="space-y-2">
+                <h3 className="eyebrow px-1 text-[0.74rem]!">{group.subject}</h3>
+                <ul className="space-y-2">
+                  {group.items.map((i) => {
+                    const done = finished[i.id];
+                    const going = !done && openIds.has(i.id);
+                    return (
+                      <li key={i.id}>
+                        <Link href={`/tutor/${i.id}`} className="card card-link min-h-16 flex items-center gap-3 px-3 py-2 no-underline text-ink">
+                          <img src={i.art} alt="" width={44} height={44} className="illus art-tile h-11 w-11 rounded-xl object-contain p-0.5 shrink-0" loading="lazy" decoding="async" />
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-display font-bold text-[1.02rem] leading-tight text-navy truncate">{i.topic}</span>
+                            <span className="block text-sm text-text-2 truncate">
+                              {i.level} · {i.marks} marks
+                            </span>
+                          </span>
+                          {done && <span className="status status-done shrink-0">Done</span>}
+                          {going && <span className="status shrink-0 bg-paper">In progress</span>}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+            {shown.length > 6 && (
+              <button type="button" className="btn btn-secondary w-full" aria-expanded={showAll} onClick={() => setShowAll((open) => !open)}>
+                {showAll ? "Show fewer" : `Show all ${shown.length} questions`}
+              </button>
+            )}
+          </div>
+
+          <ul className="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {shown.map((i) => {
+              const done = finished[i.id];
+              const going = !done && openIds.has(i.id);
+              return (
+                <li key={i.id}>
+                  <Link href={`/tutor/${i.id}`} className="card card-link flex flex-col h-full no-underline text-ink overflow-hidden">
+                    <div className="relative flex items-center justify-center h-48 sm:h-56 px-8 pt-7 pb-1">
+                      <img src={i.art} alt="" width={240} height={240} className="illus h-full w-auto max-w-[80%] object-contain" loading="lazy" decoding="async" />
+                      {done && (
+                        <span className="status status-done absolute right-4 top-4 inline-flex items-center gap-1">
+                          <Icon.check size={12} /> Done
+                        </span>
+                      )}
+                      {going && <span className="status absolute right-4 top-4 bg-paper">In progress</span>}
+                    </div>
+                    <div className="flex-1 px-7 pt-5 pb-5">
+                      <p className="eyebrow text-[0.78rem]! truncate">
+                        {i.subject} · {i.level}
+                      </p>
+                      <p className="font-display font-extrabold text-[1.6rem] leading-tight tracking-[-0.03em] text-navy mt-2">{i.topic}</p>
+                      <p className="mt-2.5 line-clamp-3 text-[1.05rem] leading-relaxed text-text-2" dangerouslySetInnerHTML={{ __html: i.questionHtml }} />
+                    </div>
+                    <div className="mx-7 border-t border-line py-5 flex items-center justify-between gap-2">
+                      <span className="text-[0.98rem] text-text-2">
+                        {done ? `${done.points}/${done.needed} points${done.withHelp ? " · with help" : ""}` : `${i.marks} marks`}
                       </span>
-                    )}
-                    {going && <span className="status absolute right-4 top-4 bg-paper">In progress</span>}
-                  </div>
-                  <div className="flex-1 px-7 pt-5 pb-5">
-                    <p className="eyebrow text-[0.78rem]! truncate">
-                      {i.subject} · {i.level}
-                    </p>
-                    <p className="font-display font-extrabold text-[1.6rem] leading-tight tracking-[-0.03em] text-navy mt-2">{i.topic}</p>
-                    <p className="mt-2.5 line-clamp-3 text-[1.05rem] leading-relaxed text-text-2" dangerouslySetInnerHTML={{ __html: i.questionHtml }} />
-                  </div>
-                  <div className="mx-7 border-t border-line py-5 flex items-center justify-between gap-2">
-                    <span className="text-[0.98rem] text-text-2">
-                      {done ? `${done.points}/${done.needed} points${done.withHelp ? " · with help" : ""}` : `${i.marks} marks`}
-                    </span>
-                    <span className="text-[0.98rem] font-bold text-navy inline-flex items-center gap-2">
-                      {done ? "Try again" : going ? "Continue" : "Start question"} <Icon.arrowRight size={16} />
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                      <span className="text-[0.98rem] font-bold text-navy inline-flex items-center gap-2">
+                        {done ? "Try again" : going ? "Continue" : "Start question"} <Icon.arrowRight size={16} />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
       <p className="text-sm text-muted">These are sample questions written for this demo, not past exam papers.</p>
     </section>

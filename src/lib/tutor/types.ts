@@ -28,6 +28,8 @@ export interface Item {
   subject: string;
   level: string;
   topic: string;
+  /** shown: a shared topic label used to match related practice questions */
+  skill?: string;
   /** hidden: what to search for in "Where you'll see this" once the question is finished */
   explore?: string;
   /** shown: markdown with $...$ maths */
@@ -58,6 +60,8 @@ export interface PublicItem {
   question: string;
   marks: number;
   pointsNeeded: number;
+  /** hints and worked steps that must be used before the answer may open; a count only, nothing hidden */
+  helpTotal: number;
 }
 
 export interface TutorState {

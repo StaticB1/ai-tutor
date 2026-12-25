@@ -168,6 +168,10 @@ html[data-lowdata="on"] .illus { display: none !important; }
   .bubble-tail { position: absolute; }
   .bubble-tail::after { content: ""; position: absolute; left: 34px; bottom: -7px; width: 14px; height: 14px; background: var(--st-paper); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg); }
   [data-theme="dark"] .bubble-tutor { background: #1B212B; color: var(--st-ink); }
+  @media (max-width: 39.999rem) {
+    .bubble-tutor { border-top-left-radius: 20px; }
+    .bubble-tutor::before { display: none; }
+  }
   .bubble-learner { background: linear-gradient(180deg, color-mix(in srgb, var(--st-navy) 88%, var(--st-lift)), var(--st-navy)); color: var(--st-paper); margin-left: auto; width: fit-content; border-top-right-radius: 6px; box-shadow: 0 4px 12px rgba(20, 52, 102, 0.12); }
   .bubble-maths { font-family: KaTeX_Main, "Times New Roman", serif; font-size: 1.3rem; letter-spacing: 0.01em; padding: 0.85rem 1.4rem; }
   .avatar { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; box-shadow: 0 4px 12px rgba(20, 52, 102, 0.15); border-radius: 9999px; background: var(--st-navy); color: var(--st-paper); flex-shrink: 0; }

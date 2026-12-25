@@ -4,20 +4,13 @@ import Link from "next/link";
 import { Icon } from "./icons";
 import { store, useStore } from "@/lib/client/store";
 
-export interface ItemMeta {
-  id: string;
-  subject: string;
-  topic: string;
-  art: string;
-}
-
 const TIPS = [
   { icon: Icon.pen, title: "Answer in your own words", text: "Type your working, a step, or what you think. Half an idea is fine." },
   { icon: Icon.bulb, title: "Stuck? Ask for a hint", text: "Hints come one at a time, then worked steps. After those, the full answer opens." },
   { icon: Icon.trophy, title: "Earn every point", text: "Each mark in the question is a point. Get them all and the full working opens." },
 ];
 
-export function LearnerDashboard({ items }: { items: ItemMeta[] }) {
+export function LearnerDashboard() {
   const prefs = useStore(store.prefs);
   const finished = useStore(store.finished);
   const open = useStore(store.openSessions);
@@ -26,31 +19,10 @@ export function LearnerDashboard({ items }: { items: ItemMeta[] }) {
 
   const done = Object.values(finished);
   const points = done.reduce((a, f) => a + f.points, 0);
-  const latest = open.find((s) => items.some((i) => i.id === s.itemId));
-  const latestItem = latest ? items.find((i) => i.id === latest.itemId) : undefined;
   const started = done.length > 0 || open.length > 0;
 
   return (
     <div className="space-y-3">
-      {latest && latestItem && (
-        <Link href={`/tutor/${latestItem.id}`} className="card card-link p-3 sm:p-4 flex items-center gap-4 no-underline text-ink">
-          <span className="illus art-tile rounded-xl shrink-0 overflow-hidden">
-            <img src={latestItem.art} alt="" width={56} height={56} className="h-14 w-14" loading="lazy" />
-          </span>
-          <span className="flex-1 min-w-0">
-            <span className="eyebrow block">Continue where you left off</span>
-            <span className="font-display font-semibold block truncate">{latestItem.topic}</span>
-            <span className="text-sm text-text-2">
-              {latest.progress.met} of {latest.progress.needed} points so far
-            </span>
-          </span>
-          <span className="btn btn-sm hidden sm:inline-flex">
-            Continue <Icon.arrowRight size={15} />
-          </span>
-          <Icon.arrowRight size={20} className="text-navy shrink-0 sm:hidden" />
-        </Link>
-      )}
-
       {started ? (
         <dl className="grid grid-cols-3 gap-2">
           {[

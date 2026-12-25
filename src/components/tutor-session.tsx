@@ -10,12 +10,16 @@ import { CARRY_ON, opening } from "@/lib/talk-lines";
 import { listeningAvailable } from "@/lib/client/listen";
 import { store, useStore, type SavedLine, type SavedSession } from "@/lib/client/store";
 import { speak, speechAvailable, stopSpeaking } from "@/lib/client/speech";
+import { helpLine } from "@/lib/help-line";
+import { nextQuestion } from "@/lib/next-question";
 import type { PublicItem } from "@/lib/tutor/types";
 
 interface Meta {
   id: string;
   subject: string;
   topic: string;
+  level: string;
+  skill?: string;
   art: string;
 }
 
@@ -50,7 +54,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
   const [progress, setProgress] = useState(saved?.progress ?? { met: 0, needed: item.pointsNeeded });
   const [hints, setHints] = useState(saved?.hints ?? { used: 0, total: 0 });
   const [solution, setSolution] = useState<string[] | null>(saved?.solution ?? null);
-  const [helpLeft, setHelpLeft] = useState<number | null>(saved?.helpLeft ?? null);
+  const [helpLeft, setHelpLeft] = useState<number | null>(saved ? (saved.helpLeft ?? (saved.token ? null : item.helpTotal)) : item.helpTotal);
   const [revealable, setRevealable] = useState(saved?.canReveal ?? false);
   const [revealed, setRevealed] = useState(saved?.revealed ?? false);
   const [busy, setBusy] = useState(false);
@@ -64,11 +68,14 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
   const [questionOpen, setQuestionOpen] = useState(!saved?.lines.length);
   const [celebrate, setCelebrate] = useState(false);
   const [talking, setTalking] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const canTalk = canSpeak && listeningAvailable();
   const prefs = useStore(store.prefs);
   const finished = useStore(store.finished);
   const composer = useRef<ComposerHandle>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => () => stopSpeaking(), []);
 
@@ -81,6 +88,24 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
     window.addEventListener("online", back);
     return () => window.removeEventListener("online", back);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   // Save after every change, so a refresh or a dropped connection loses nothing.
   useEffect(() => {
@@ -213,7 +238,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
     setProgress({ met: 0, needed: item.pointsNeeded });
     setHints({ used: 0, total: 0 });
     setSolution(null);
-    setHelpLeft(null);
+    setHelpLeft(item.helpTotal);
     setRevealable(false);
     setRevealed(false);
     setCelebrate(false);
@@ -230,12 +255,14 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
   }, [solution, learnerCount]);
   const sendLearner = (t: string) => send(t);
 
+  // The next question follows from how this one went: more of the same where help was needed, a step on where it was not.
   const next = useMemo(() => {
-    const done = finished ?? {};
-    const idx = all.findIndex((i) => i.id === item.id);
-    const after = [...all.slice(idx + 1), ...all.slice(0, idx)].filter((i) => !done[i.id] && i.id !== item.id);
-    return after.find((i) => i.subject === item.subject) ?? after[0] ?? null;
-  }, [all, finished, item.id, item.subject]);
+    const attempt = solution ? { points: progress.met, needed: progress.needed, hintsUsed: hints.used, withHelp: revealed } : null;
+    const pick = nextQuestion(all, finished ?? {}, item.id, attempt);
+    const topic = pick && all.find((i) => i.id === pick.id)?.topic;
+    return pick && topic ? { ...pick, topic } : null;
+  }, [all, finished, item.id, solution, progress.met, progress.needed, hints.used, revealed]);
+  const help = !solution && helpLeft !== null ? helpLine(helpLeft) : null;
 
   useEffect(() => {
     if (!toast) return;
@@ -257,10 +284,10 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
         <Icon.arrowLeft size={22} /> All questions
       </Link>
 
-      {/* Phones: once the chat starts, a slim bar keeps the topic and points in view. */}
-      {learnerCount > 0 && (
-        <div className="lg:hidden sticky top-16 z-20 -mx-4 px-4 py-2.5 bg-paper backdrop-blur-md border-b border-line flex items-center gap-3 no-print -mt-6">
-          <img src={item.art} alt="" width={36} height={36} className="illus h-9 w-9 rounded-xl art-tile object-contain p-0.5" loading="lazy" />
+      {/* Phones: a slim bar keeps the topic, points and help in view. */}
+      <div className="lg:hidden sticky top-16 sm:top-20 z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 py-2 bg-paper backdrop-blur-md border-b border-line no-print -mt-2">
+        <div className="flex items-center gap-3">
+          <img src={item.art} alt="" width={36} height={36} className="illus h-9 w-9 rounded-xl art-tile object-contain p-0.5 shrink-0" loading="lazy" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold truncate">{item.topic}</p>
             <div className="mt-1.5 flex items-center gap-2">
@@ -270,31 +297,73 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
               </span>
             </div>
           </div>
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={() => {
-              setQuestionOpen(true);
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          >
-            Question
-          </button>
+          {learnerCount > 0 && (
+            <button
+              type="button"
+              className="btn btn-outline btn-sm h-11! px-3! shrink-0"
+              onClick={() => {
+                setQuestionOpen(true);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
+              Question
+            </button>
+          )}
+          <div className="relative shrink-0" ref={menuRef}>
+            <button
+              type="button"
+              className="icon-btn h-11! w-11! border! border-line! bg-paper text-ink"
+              ref={menuButton}
+              aria-label="More"
+              aria-expanded={menuOpen}
+              aria-controls="session-more-menu"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <Icon.more size={20} />
+            </button>
+            {menuOpen && (
+              <div id="session-more-menu" className="float-card absolute right-0 top-[calc(100%+0.5rem)] z-50 w-56 p-2 space-y-1">
+                <button
+                  type="button"
+                  className="inline-flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold text-ink hover:bg-tint-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled={!token}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setReportOpen(true);
+                  }}
+                >
+                  <Icon.flag size={16} /> Report for my teacher
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-left text-sm font-semibold text-ink hover:bg-tint-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled={!lines.length}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    restart();
+                  }}
+                >
+                  <Icon.refresh size={16} /> Start again
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-      )}
+        {help && <p className="mt-1 text-xs leading-snug text-text-2">{help}</p>}
+      </div>
 
       <div className="grid gap-4 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,44fr)_minmax(0,56fr)] items-stretch lg:h-[min(900px,calc(100dvh-10rem))]">
         {/* Question */}
-        <section className="card p-5 sm:p-6 lg:p-7 flex flex-col lg:overflow-y-auto" aria-labelledby="q-title">
-          <div className="flex lg:flex-col gap-4 lg:gap-6">
-            <div className="illus art-tile rounded-2xl shrink-0 w-24 h-24 sm:w-28 sm:h-28 lg:w-full lg:h-52 flex items-center justify-center lg:bg-transparent!">
+        <section className="card p-3 sm:p-4 lg:p-7 flex flex-col lg:overflow-y-auto" aria-labelledby="q-title">
+          <div className="flex gap-3 sm:gap-4 lg:flex-col lg:gap-6">
+            <div className="illus art-tile rounded-2xl shrink-0 w-16 h-16 sm:w-20 sm:h-20 lg:w-full lg:h-52 flex items-center justify-center lg:bg-transparent!">
               <img src={item.art} alt="" width={220} height={220} className="h-full w-auto max-w-[70%] object-contain p-1.5 lg:p-0" loading="lazy" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="eyebrow">
                 {item.subject} · {item.level}
               </p>
-              <h1 id="q-title" className="text-[1.6rem] sm:text-[2.2rem] lg:text-[clamp(2.6rem,3.4vw,3.1rem)] tracking-[-0.045em] font-extrabold text-navy mt-2">
+              <h1 id="q-title" className="text-[1.45rem] sm:text-[2.2rem] lg:text-[clamp(2.6rem,3.4vw,3.1rem)] tracking-[-0.045em] font-extrabold text-navy mt-2">
                 {item.topic}
               </h1>
               <button
@@ -310,12 +379,12 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
             </div>
           </div>
 
-          <div id="q-body" className={`${questionOpen ? "block" : "hidden"} lg:block mt-5`}>
-            <div className="question text-[1.3rem] sm:text-[1.7rem] lg:text-[2.05rem] leading-snug text-ink" dangerouslySetInnerHTML={{ __html: questionHtml }} />
-            <div className="border-t border-line mt-5 pt-4 text-text-2">{item.marks} marks</div>
+          <div id="q-body" className={`${questionOpen ? "block" : "hidden"} lg:block mt-3 sm:mt-4 lg:mt-5`}>
+            <div className="question text-[1.15rem] sm:text-[1.7rem] lg:text-[2.05rem] leading-snug text-ink" dangerouslySetInnerHTML={{ __html: questionHtml }} />
+            <div className="border-t border-line mt-3 pt-3 lg:mt-5 lg:pt-4 text-text-2">{item.marks} marks</div>
           </div>
 
-          <div className="panel-tint p-5 sm:p-6 mt-6 space-y-3.5">
+          <div className="hidden lg:block panel-tint p-5 sm:p-6 mt-6 space-y-3.5">
             <div className="flex items-center justify-between font-semibold text-[1.05rem]">
               <span>Points</span>
               <span className="text-navy tabular-nums">
@@ -323,13 +392,10 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
               </span>
             </div>
             {segments()}
-            <p className="border-t border-line pt-3 text-[0.95rem] text-text-2">
-              {hints.used} of {hints.total || "—"} hints used
-              {!solution && helpLeft !== null && helpLeft > 0 && learnerCount > 0 && <span className="text-muted"> · answer opens after {helpLeft} more</span>}
-            </p>
+            {help && <p className="border-t border-line pt-3 text-[0.95rem] text-text-2">{help}</p>}
           </div>
 
-          <div className="flex flex-wrap gap-3 mt-6 lg:mt-auto lg:pt-8 no-print">
+          <div className="hidden lg:flex flex-wrap gap-3 mt-6 lg:mt-auto lg:pt-8 no-print">
             <button type="button" className="btn btn-outline" onClick={() => setReportOpen(true)} disabled={!token}>
               <Icon.flag size={18} /> Report for my teacher
             </button>
@@ -349,7 +415,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
                   <div key={n} className="space-y-3">
                     <TutorBubble canSpeak={canSpeak} n={n} text={l.text} html={l.html} speaking={speaking} onRead={read} />
                     {l.gain ? (
-                      <span className="reward reward-in ml-[3.75rem]">
+                      <span className="reward reward-in ml-0 sm:ml-[3.75rem]">
                         <Icon.sparkle size={20} className="text-lift" /> {l.gain === 1 ? "+1 point" : `+${l.gain} points`}
                       </span>
                     ) : null}
@@ -361,11 +427,14 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
                 ),
               )}
               {busy && (
-                <div className="flex items-start gap-3 bubble-in" aria-label="The tutor is thinking">
-                  <span className="avatar" aria-hidden="true">
-                    <Icon.bulbRays size={22} />
-                  </span>
-                  <div className="bubble bubble-tutor w-fit">
+                <div className="flex flex-col gap-2 bubble-in sm:flex-row sm:items-start sm:gap-3" aria-label="The tutor is thinking">
+                  <div className="flex items-center gap-2 sm:contents">
+                    <span className="avatar h-7! w-7! sm:h-12! sm:w-12!" aria-hidden="true">
+                      <Icon.bulbRays size={22} className="h-4 w-4 sm:h-[22px] sm:w-[22px]" />
+                    </span>
+                    <span className="text-sm font-semibold text-navy sm:hidden">Tutor</span>
+                  </div>
+                  <div className="bubble bubble-tutor w-full sm:order-2 sm:w-fit">
                     <span className="typing">
                       <span />
                       <span />
@@ -500,22 +569,25 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
 
 function TutorBubble({ n, text, html, speaking, onRead, canSpeak }: { n: number; text: string; html?: string; speaking: number | null; onRead: (n: number, text: string) => void; canSpeak: boolean }) {
   return (
-    <div className="flex items-start gap-3 bubble-in">
-      <span className="avatar" aria-hidden="true">
-        <Icon.bulbRays size={22} />
-      </span>
-      <div className="bubble bubble-tutor">{html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <p>{text}</p>}</div>
-      {canSpeak && (
-        <button
-          type="button"
-          className={`icon-btn shrink-0 self-end no-print opacity-60 hover:opacity-100 focus-visible:opacity-100 ${speaking === n ? "text-navy! opacity-100" : ""}`}
-          onClick={() => onRead(n, text)}
-          aria-label={speaking === n ? "Stop reading" : "Read aloud"}
-          title={speaking === n ? "Stop" : "Listen"}
-        >
-          {speaking === n ? <Icon.stop size={16} /> : <Icon.speaker size={16} />}
-        </button>
-      )}
+    <div className="flex flex-col gap-2 bubble-in sm:flex-row sm:items-start sm:gap-3">
+      <div className="flex items-center gap-2 sm:contents">
+        <span className="avatar h-7! w-7! sm:h-12! sm:w-12!" aria-hidden="true">
+          <Icon.bulbRays size={22} className="h-4 w-4 sm:h-[22px] sm:w-[22px]" />
+        </span>
+        <span className="text-sm font-semibold text-navy sm:hidden">Tutor</span>
+        {canSpeak && (
+          <button
+            type="button"
+            className={`icon-btn ml-auto h-11! w-11! shrink-0 no-print opacity-60 hover:opacity-100 focus-visible:opacity-100 sm:order-3 sm:ml-0 sm:h-10! sm:w-10! sm:self-end ${speaking === n ? "text-navy! opacity-100" : ""}`}
+            onClick={() => onRead(n, text)}
+            aria-label={speaking === n ? "Stop reading" : "Read aloud"}
+            title={speaking === n ? "Stop" : "Listen"}
+          >
+            {speaking === n ? <Icon.stop size={16} /> : <Icon.speaker size={16} />}
+          </button>
+        )}
+      </div>
+      <div className="bubble bubble-tutor w-full sm:order-2 sm:w-auto">{html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <p>{text}</p>}</div>
     </div>
   );
 }
@@ -536,7 +608,7 @@ function Finished({
   hintsUsed: number;
   messages: number;
   solution: string[];
-  next: Meta | null;
+  next: { id: string; topic: string; reason: string } | null;
   onReport: () => void;
   onRestart: () => void;
   token: string | null;
@@ -581,9 +653,12 @@ function Finished({
         </dl>
         <div className="flex flex-wrap gap-2.5 no-print">
           {next ? (
-            <Link href={`/tutor/${next.id}`} className="btn">
-              Next: {next.topic} <Icon.arrowRight size={16} />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href={`/tutor/${next.id}`} className="btn">
+                Next: {next.topic} <Icon.arrowRight size={16} />
+              </Link>
+              <p className="text-sm text-text-2">{next.reason}</p>
+            </div>
           ) : (
             <Link href="/progress" className="btn">
               See my progress <Icon.arrowRight size={16} />

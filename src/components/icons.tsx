@@ -55,6 +55,7 @@ export const Icon = {
   sparkle: (p: P) => <Svg {...p}><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" fill="currentColor" stroke="none" /></Svg>,
   flag: (p: P) => <Svg {...p}><path d="M4 22V4M4 4h12l-2 4 2 4H4" /></Svg>,
   shield: (p: P) => <Svg {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></Svg>,
+  more: (p: P) => <Svg {...p}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></Svg>,
 };
 
 export type IconName = keyof typeof Icon;
