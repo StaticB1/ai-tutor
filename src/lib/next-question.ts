@@ -36,7 +36,8 @@ function formNumber(level: string): number | null {
   return match ? Number(match[0]) : null;
 }
 
-function wasMissed(result: FinishedResult | AttemptResult): boolean {
+/** Finished, but with the answer shown, points missing or two or more hints: worth another go. */
+export function wasMissed(result: FinishedResult | AttemptResult): boolean {
   return Boolean(result.withHelp) || result.points < result.needed || result.hintsUsed >= 2;
 }
 

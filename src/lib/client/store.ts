@@ -5,6 +5,7 @@
 // school machines), so every read and write is wrapped and the app works without it.
 
 import { useEffect, useState } from "react";
+import { keepBest } from "@/lib/go-back";
 import { currentKatexClasses } from "@/lib/katex-classes";
 
 export interface Prefs {
@@ -46,7 +47,10 @@ export interface Finished {
   messages: number;
   /** the answer was shown after every hint */
   withHelp?: boolean;
+  /** when this result, the best so far, was earned */
   finishedAt: number;
+  /** when the question was last finished; missing on results saved before this was kept */
+  lastTryAt?: number;
 }
 
 const PREFS = "tutor.prefs.v1";
@@ -112,7 +116,11 @@ export const store = {
   },
 
   finished: (): Record<string, Finished> => read<Record<string, Finished>>(FINISHED, {}),
-  markFinished: (f: Finished) => write(FINISHED, { ...store.finished(), [f.itemId]: f }),
+  /** Keeps the best result for a question, so a weaker second try never takes points away. */
+  markFinished: (f: Finished) => {
+    const all = store.finished();
+    write(FINISHED, { ...all, [f.itemId]: keepBest(all[f.itemId], f) });
+  },
 
   noteActivity: () => {
     const today = dayKey(new Date());
@@ -159,7 +167,7 @@ export function applyPrefs(p: Prefs) {
   root.dataset.lowdata = p.lowData ? "on" : "off";
 }
 
-/** Re-render when anything in the store changes (this tab or another). `null` until mounted, so server and client markup match. */
+/** Re-render when anything in the store changes (this tab or another), and when the learner comes back to the page, as the day may have changed. `null` until mounted, so server and client markup match. */
 export function useStore<T>(select: () => T): T | null {
   const [value, setValue] = useState<T | null>(null);
   useEffect(() => {
@@ -167,9 +175,11 @@ export function useStore<T>(select: () => T): T | null {
     update();
     window.addEventListener(CHANGED, update);
     window.addEventListener("storage", update);
+    document.addEventListener("visibilitychange", update);
     return () => {
       window.removeEventListener(CHANGED, update);
       window.removeEventListener("storage", update);
+      document.removeEventListener("visibilitychange", update);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

@@ -99,7 +99,7 @@ export default function Home() {
         ))}
       </section>
 
-      <LearnerDashboard />
+      <LearnerDashboard ids={ITEMS.map((i) => i.id)} />
 
       <QuestionBrowser items={browserItems} subjects={subjectList} levels={levels} />
     </div>

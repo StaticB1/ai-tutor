@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Icon } from "./icons";
 import { store, useStore } from "@/lib/client/store";
+import { goBackLine, goBackList } from "@/lib/go-back";
 
 const TIPS = [
   { icon: Icon.pen, title: "Answer in your own words", text: "Type your working, a step, or what you think. Half an idea is fine." },
@@ -10,11 +11,12 @@ const TIPS = [
   { icon: Icon.trophy, title: "Earn every point", text: "Each mark in the question is a point. Get them all and the full working opens." },
 ];
 
-export function LearnerDashboard() {
+export function LearnerDashboard({ ids }: { ids: string[] }) {
   const prefs = useStore(store.prefs);
   const finished = useStore(store.finished);
   const open = useStore(store.openSessions);
   const streak = useStore(store.streak);
+  const goBack = useStore(() => goBackList(store.finished(), ids, Date.now()).length);
   if (!prefs || !finished || !open || streak === null) return <div className="min-h-[56px]" />;
 
   const done = Object.values(finished);
@@ -47,6 +49,15 @@ export function LearnerDashboard() {
           <span className="font-semibold whitespace-nowrap text-navy inline-flex items-center gap-1.5">
             My progress <Icon.arrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
           </span>
+        </Link>
+      )}
+
+      {goBack !== null && goBack > 0 && (
+        <Link href="/progress#go-back" className="group rounded-[20px] bg-paper-2 hover:bg-tint-1 transition-colors px-6 py-3 min-h-14 flex items-center justify-between gap-3 no-underline font-semibold text-navy">
+          <span className="inline-flex items-center gap-2">
+            <Icon.refresh size={16} className="shrink-0" /> {goBackLine(goBack)}
+          </span>
+          <Icon.arrowRight size={16} className="shrink-0 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
 

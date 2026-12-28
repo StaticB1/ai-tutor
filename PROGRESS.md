@@ -18,6 +18,7 @@
 ---
 
 ## Recently Completed
+- 2026-12-28: My progress is a place to revise from (order o1951). Finished questions open their saved chat and worked solution. "Go back over these" lists questions that needed the answer shown, missed points or took two or more hints, oldest first, from the day after the latest try (by the phone's own clock) until one is finished without that; the home page has one line that leads there. The best result for a question is kept, so a weaker second try never takes points away (`src/lib/go-back.ts`). Everything stays on the phone.
 - 2026-12-25: Library updates: Next.js 16.4.2 to 16.5.3 and KaTeX 0.16.47 to 0.19.1, with their libraries; `npm audit` finds nothing. KaTeX 0.18 renamed some of its style names, so maths in a chat saved on a phone before the update is given the new names when it is opened (`src/lib/katex-classes.ts`) (order o1826).
 - 2026-12-25: The tutor's voice is Cartesia again, on a plan that allows commercial use, then the phone's own voice; ElevenLabs and Murf are out of the chain (order o1823).
 - 2026-12-25: Tutor replies are written by Nemotron 3.5 Super VL, because Token Factory retired Nemotron 3 Ultra on 2026-12-21 and learners were getting only the pre-written hints. Leak test on all 21 questions: 0 of 126.

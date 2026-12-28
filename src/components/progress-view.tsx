@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Icon, SubjectIcon } from "./icons";
 import { store, useStore } from "@/lib/client/store";
+import { goBackList, goBackReason } from "@/lib/go-back";
 import { progressShareText, shareText } from "@/lib/share-text";
 
 interface Meta {
@@ -12,11 +14,22 @@ interface Meta {
   level: string;
 }
 
+const GO_BACK_SHOWN = 3;
+
 export function ProgressView({ items, subjects }: { items: Meta[]; subjects: string[] }) {
   const finished = useStore(store.finished);
   const open = useStore(store.openSessions);
   const streak = useStore(store.streak);
-  if (!finished || !open || streak === null) return null;
+  const goBack = useStore(() => goBackList(store.finished(), items.map((i) => i.id), Date.now()));
+  const [showAll, setShowAll] = useState(false);
+  const ready = Boolean(finished && open && goBack && streak !== null);
+
+  // The sections are drawn after the phone's saved work is read, too late for the browser to find the link's target itself.
+  useEffect(() => {
+    if (ready && window.location.hash === "#go-back") document.getElementById("go-back")?.scrollIntoView();
+  }, [ready]);
+
+  if (!finished || !open || !goBack || streak === null) return null;
 
   const done = Object.values(finished).sort((a, b) => b.finishedAt - a.finishedAt);
   const points = done.reduce((a, f) => a + f.points, 0);
@@ -39,6 +52,40 @@ export function ProgressView({ items, subjects }: { items: Meta[]; subjects: str
           </Link>
         ))}
       </div>
+
+      {goBack.length > 0 && (
+        <section className="space-y-3" aria-labelledby="go-back">
+          <h2 id="go-back" className="text-2xl scroll-mt-28">
+            Go back over these
+          </h2>
+          <ul id="go-back-list" className="card divide-y divide-paper-3 overflow-hidden">
+            {(showAll ? goBack : goBack.slice(0, GO_BACK_SHOWN)).map((f) => {
+              const it = items.find((i) => i.id === f.itemId);
+              if (!it) return null;
+              return (
+                <li key={f.itemId}>
+                  <Link href={`/tutor/${it.id}`} className="flex items-center gap-3 p-4 min-h-11 no-underline text-ink hover:bg-paper-2">
+                    <SubjectIcon subject={it.subject} size={18} className="text-navy shrink-0" />
+                    <span className="flex-1 min-w-0">
+                      <span className="block font-semibold">{it.topic}</span>
+                      <span className="block text-sm text-text-2">
+                        {it.subject} · {it.level}
+                      </span>
+                      <span className="block text-sm text-text-2">{goBackReason(f)}</span>
+                    </span>
+                    <Icon.arrowRight size={16} className="shrink-0" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          {goBack.length > GO_BACK_SHOWN && (
+            <button type="button" className="btn btn-secondary w-full sm:w-auto" aria-expanded={showAll} aria-controls="go-back-list" onClick={() => setShowAll((all) => !all)}>
+              {showAll ? "Show fewer" : `Show all ${goBack.length}`}
+            </button>
+          )}
+        </section>
+      )}
 
       <section className="space-y-3" aria-labelledby="by-subject">
         <h2 id="by-subject" className="text-2xl">
@@ -118,11 +165,11 @@ export function ProgressView({ items, subjects }: { items: Meta[]; subjects: str
             Nothing yet. <Link href="/">Pick your first question.</Link>
           </p>
         ) : (
-          <ul className="card divide-y divide-paper-3">
+          <ul className="card divide-y divide-paper-3 overflow-hidden">
             {done.map((f) => {
               const it = items.find((i) => i.id === f.itemId);
-              return (
-                <li key={f.itemId} className="flex flex-wrap items-center gap-x-3 gap-y-1 p-4">
+              const row = (
+                <span className="flex-1 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <SubjectIcon subject={f.subject} size={18} className="text-navy" />
                   <span className="flex-1 min-w-[10rem]">{it?.topic ?? f.itemId}</span>
                   <span className="text-sm text-text-2">
@@ -130,6 +177,18 @@ export function ProgressView({ items, subjects }: { items: Meta[]; subjects: str
                     {f.points}/{f.needed} points · {f.hintsUsed} {f.hintsUsed === 1 ? "hint" : "hints"}
                   </span>
                   <span className="text-xs text-muted">{new Date(f.finishedAt).toLocaleDateString()}</span>
+                </span>
+              );
+              return (
+                <li key={f.itemId}>
+                  {it ? (
+                    <Link href={`/tutor/${it.id}`} className="flex items-center gap-3 p-4 min-h-11 no-underline text-ink hover:bg-paper-2">
+                      {row}
+                      <Icon.arrowRight size={16} className="shrink-0" />
+                    </Link>
+                  ) : (
+                    <div className="flex p-4">{row}</div>
+                  )}
                 </li>
               );
             })}
