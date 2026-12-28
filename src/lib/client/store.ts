@@ -26,7 +26,10 @@ export interface SavedLine {
 }
 
 export interface SavedSession {
+  /** always the original question's id, also when it is being tried with new numbers */
   itemId: string;
+  /** the variant with new numbers being worked on ("maths-linear-equation~3"); absent for the original numbers */
+  variantId?: string;
   lines: SavedLine[];
   token: string | null;
   progress: { met: number; needed: number };

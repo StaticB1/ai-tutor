@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getItem } from "@/content/items";
+import { splitId } from "@/content/variants";
 import { needed } from "@/lib/tutor/engine";
 import { exploreQuery, search, writeCards, type Card } from "@/lib/tutor/explore";
 import { callModel } from "@/lib/tutor/model";
@@ -10,7 +11,8 @@ export const runtime = "nodejs";
 export const maxDuration = 45;
 
 // Real-world cards for a finished question. Only a signed session that has finished the question
-// gets them, so a search can never hint at the answer. Cards are cached per question for a day
+// gets them, so a search can never hint at the answer. Cards are cached per question for a day,
+// one set for a question and its variants with new numbers
 // (per server instance): they do not depend on the learner, and it keeps search credits for new questions.
 
 const Body = z.object({ token: z.string().max(4000) });
@@ -28,12 +30,13 @@ export async function POST(req: Request) {
   if (!state || !item) return Response.json({ error: "Session not found" }, { status: 400 });
   if (!state.revealed && state.met.length < needed(item)) return Response.json({ error: "Finish the question first" }, { status: 403 });
 
-  const hit = cache.get(item.id);
+  const shared = splitId(item.id)?.original ?? item.id;
+  const hit = cache.get(shared);
   if (hit && Date.now() - hit.at < DAY) return Response.json({ cards: hit.cards, cached: true });
   try {
     const sources = await search(exploreQuery(item), key);
     const cards = await writeCards(callModel, item, sources);
-    if (cards.length) cache.set(item.id, { cards, at: Date.now() });
+    if (cards.length) cache.set(shared, { cards, at: Date.now() });
     console.log(JSON.stringify({ explore: item.id, sources: sources.length, cards: cards.length }));
     return Response.json({ cards, cached: false });
   } catch (e) {

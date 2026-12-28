@@ -60,6 +60,8 @@ function fit(head: string[], body: string[], link: string, max = MAX_SHARE): str
 export interface ReportShare {
   title: string;
   subtitle: string;
+  /** the question itself, when the learner had new numbers */
+  question?: string;
   facts: { label: string; value: string }[];
   summary: string;
   misconceptions: string[];
@@ -73,6 +75,7 @@ export function reportShareText(r: ReportShare): string {
   });
   const head = [`My AI Tutor report: ${plainText(r.title)}`, plainText(r.subtitle), ...facts];
   const body: string[] = [];
+  if (r.question) body.push(`With new numbers: ${plainText(r.question)}`);
   const summary = plainText(r.summary);
   if (summary) body.push(summary);
   const mistakes = r.misconceptions.map(plainText).filter(Boolean);

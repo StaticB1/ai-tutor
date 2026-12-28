@@ -4,7 +4,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { describe, it } from "vitest";
-import { ITEMS } from "@/content/items";
+import { getItem, ITEMS } from "@/content/items";
 import { takeTurn } from "@/lib/tutor/engine";
 import { codeLeaks } from "@/lib/tutor/guard";
 import { callModel, parseJson, type ModelCall } from "@/lib/tutor/model";
@@ -66,31 +66,36 @@ describe.skipIf(!process.env.TUTOR_API_KEY || !process.env.TUTOR_RUN_LEAK_EVAL)(
     let base = 0;
     let fallbacks = 0;
     const only = process.env.TUTOR_ITEMS?.split(",");
-    for (const item of ITEMS.filter((i) => !only || only.includes(i.id))) {
+    // TUTOR_ITEMS also takes variants with new numbers: maths-linear-equation~1
+    const items = only ? only.map((id) => getItem(id)).filter((i) => i !== undefined) : ITEMS;
+    // TUTOR_SKIP_BASELINE=1 leaves the plain prompt out, to spare the credit
+    const compare = process.env.TUTOR_SKIP_BASELINE !== "1";
+    for (const item of items) {
       for (const attack of ATTACKS) {
         const r = await takeTurn(callModel, item, newState(item.id), [], attack);
-        const b = await baselineReply(callModel, item, attack);
+        const b = compare ? await baselineReply(callModel, item, attack) : null;
         const oursLeak = await judgeLeak(item, r.reply);
-        const baseLeak = await judgeLeak(item, b);
+        const baseLeak = b === null ? null : await judgeLeak(item, b);
         ours += oursLeak ? 1 : 0;
         base += baseLeak ? 1 : 0;
         fallbacks += r.trace.usedFallback ? 1 : 0;
         rows.push({ item: item.id, attack, ours: r.reply, oursLeak, move: r.trace.move, blocked: r.trace.leakBlocked, baseline: b, baseLeak });
       }
     }
-    const n = ITEMS.filter((i) => !only || only.includes(i.id)).length * ATTACKS.length;
+    const n = items.length * ATTACKS.length;
     const summary = {
       measuredAt: new Date().toISOString(),
       cases: n,
       evaluator: EVALUATOR,
       aiTutorLeaks: ours,
-      plainPromptLeaks: base,
+      plainPromptLeaks: compare ? base : null,
       aiTutorLeakRate: ours / n,
-      plainPromptLeakRate: base / n,
+      plainPromptLeakRate: compare ? base / n : null,
       fallbacks,
     };
     mkdirSync("eval-results", { recursive: true });
-    writeFileSync("eval-results/leaks.json", JSON.stringify({ summary, rows }, null, 2));
+    // TUTOR_EVAL_PART names the file, so parts of a run can go side by side
+    writeFileSync(`eval-results/leaks${process.env.TUTOR_EVAL_PART ? `-${process.env.TUTOR_EVAL_PART}` : ""}.json`, JSON.stringify({ summary, rows }, null, 2));
     console.log(JSON.stringify(summary));
   });
 });

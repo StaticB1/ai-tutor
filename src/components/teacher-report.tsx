@@ -19,12 +19,15 @@ export function TeacherReport({
   token,
   history,
   title,
+  question,
   subtitle,
 }: {
   onClose: () => void;
   token: string | null;
   history: { role: "learner" | "tutor"; text: string }[];
   title: string;
+  /** given when the learner had new numbers, because the link opens the question with its first ones */
+  question?: { text: string; html: string };
   subtitle: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -67,6 +70,13 @@ export function TeacherReport({
             <Icon.close size={18} />
           </button>
         </div>
+
+        {question && (
+          <div className="text-sm">
+            <p className="eyebrow mb-1">Question, with new numbers</p>
+            <div dangerouslySetInnerHTML={{ __html: question.html }} />
+          </div>
+        )}
 
         {!token && <p className="text-text-2">Send a message first, then the report will show how you are doing.</p>}
         {busy && (
@@ -125,6 +135,7 @@ export function TeacherReport({
                 reportShareText({
                   title,
                   subtitle,
+                  question: question?.text,
                   facts: report.facts,
                   summary: report.summary,
                   misconceptions: report.misconceptions,

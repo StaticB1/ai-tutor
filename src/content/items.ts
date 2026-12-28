@@ -2,6 +2,7 @@
 // none come from ZIMSEC or Cambridge past papers. A school's real item bank stays in its own system.
 
 import type { Item } from "@/lib/tutor/types";
+import { splitId, variantOf } from "./variants";
 
 export const ITEMS: Item[] = [
   {
@@ -467,6 +468,14 @@ export const ITEMS: Item[] = [
   },
 ];
 
-export function getItem(id: string): Item | undefined {
+/** One of the questions above, by its own id only. */
+export function getOriginal(id: string): Item | undefined {
   return ITEMS.find((i) => i.id === id);
+}
+
+/** A question, or one of its variants with new numbers ("maths-linear-equation~3"). */
+export function getItem(id: string): Item | undefined {
+  const ref = splitId(id);
+  const item = ref ? getOriginal(ref.original) : undefined;
+  return ref && item && ref.n > 0 ? variantOf(item, ref.n) : item;
 }

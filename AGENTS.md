@@ -14,6 +14,7 @@ A hint-only tutor for any school subject. The engine is in `src/lib/tutor/`; the
 - Never log learner text. The turn route logs one JSON line of counts.
 - Items in this repo are original samples. Never add past exam papers or mark schemes.
 - After adding or changing a question, give it a scripted right answer and common mistake in `tests/live/items.test.ts` and run it, and give it an `explore` search phrase.
+- The 13 calculation questions have templates in `src/content/variants.ts` that also write them with new numbers. Change the wording of one in `items.ts` and its template together; `tests/unit/variants.test.ts` fails if they differ. A new row must not have an answer that appears in its question or hints: the leak guard would ignore it.
 - Every deploy empties the server's memory of talk-mode lines: run `TUTOR_WARM_VOICE=1 npx vitest run --project live tests/live/warm-voice.test.ts` after it.
 
 ## Dependencies

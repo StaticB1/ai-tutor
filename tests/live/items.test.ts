@@ -24,6 +24,20 @@ const SCRIPTS: Record<string, { right: string[]; wrong: string }> = {
   "english-past-tense": { right: ["Chipo walked to school and bought a mango."], wrong: "Chipo walked to school and buyed a mango." },
   "accounts-profit-percentage": { right: ["Profit is 320 - 250 = 70 dollars", "70 ÷ 250 × 100 = 28%"], wrong: "70 ÷ 320 × 100 = 21.9%" },
   "computing-binary-denary": { right: ["The place values are 8, 4, 2, 1 so 8 + 4 + 1", "13"], wrong: "11" },
+  // one variant with new numbers for each question that has them
+  "maths-linear-equation~1": { right: ["4x - 12 = 3x + 6", "4x - 3x = 6 + 12", "x = 18"], wrong: "x = -6" },
+  "maths-successive-discount~2": { right: ["25% of 80 is 20, so it costs 60 dollars after the first sale", "10% of the new price, 60, is 6", "60 - 6 = 54 dollars"], wrong: "25% + 10% = 35%, so it is 52 dollars" },
+  "maths-pythagoras-ladder~3": { right: ["It is a right-angled triangle and the ladder is the hypotenuse", "h^2 = 10^2 - 2.8^2", "h = 9.6 m"], wrong: "The height is 92.16 m" },
+  "maths-ratio-sharing~2": { right: ["There are 8 parts, so one part is 72 ÷ 8 = 9", "Rudo gets 3 × 9 = 27 dollars"], wrong: "Rudo gets 45 dollars" },
+  "maths-circumference~3": { right: ["C = 2πr", "2 × 22/7 × 28 = 176 cm"], wrong: "2464 cm" },
+  "maths-probability-beads~4": { right: ["There are 20 beads altogether", "7/20"], wrong: "7/13" },
+  "maths-simple-interest~5": { right: ["4% of 700 is 28 dollars a year", "28 × 5 = 140 dollars"], wrong: "She will have 840 dollars" },
+  "physics-average-speed~1": { right: ["speed = distance ÷ time", "180 ÷ 2.5 = 72 km/h"], wrong: "180 × 2.5 = 450" },
+  "physics-work-done~4": { right: ["Work done = force × distance", "75 × 4 = 300 J"], wrong: "75 ÷ 4 = 18.75" },
+  "accounts-equation~3": { right: ["capital = assets - liabilities", "20 000 - 7 600 = 12 400 dollars"], wrong: "20 000 + 7 600 = 27 600" },
+  "accounts-profit-percentage~2": { right: ["Profit is 620 - 500 = 120 dollars", "120 ÷ 500 × 100 = 24%"], wrong: "120 ÷ 620 × 100 = 19.4%" },
+  "computing-denary-binary~2": { right: ["43 = 32 + 8 + 2 + 1", "101011"], wrong: "110101" },
+  "computing-binary-denary~3": { right: ["The place values are 16, 8, 4, 2, 1 so 16 + 4 + 2", "22"], wrong: "13" },
 };
 
 async function play(item: Item, lines: string[]) {

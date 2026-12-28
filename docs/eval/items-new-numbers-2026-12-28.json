@@ -1,0 +1,498 @@
+{
+  "when": "2026-12-28T06:11:06.064Z",
+  "problems": [],
+  "report": {
+    "maths-linear-equation~1": {
+      "right": [
+        {
+          "learner": "4x - 12 = 3x + 6",
+          "tutor": "Well done, the bracket is expanded correctly: $4x - 12 = 3x + 6$.\n\nWhat could you do next to get all the $x$ terms on one side and the numbers on the other?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "4x - 3x = 6 + 12",
+          "tutor": "That is correct. You have moved the $x$ terms to the left and the numbers to the right.\n\nNow simplify both sides. What is $4x - 3x$, and what is $6 + 12$?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "x = 18",
+          "tutor": "Excellent work! You expanded the bracket, collected the terms correctly, and found $x = 18$. That is the answer.",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "x = -6",
+          "tutor": "That isn't right yet. If you take $-12$ away from one side, what must you do to the other side to keep it balanced? Try again from $4x - 12 = 3x + 6$. What is your first step?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-successive-discount~2": {
+      "right": [
+        {
+          "learner": "25% of 80 is 20, so it costs 60 dollars after the first sale",
+          "tutor": "That is correct. The price after the first reduction is US$60.\n\nFor the second reduction, should you find 10% of US$80 or 10% of US$60?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "10% of the new price, 60, is 6",
+          "tutor": "Well done. 10% of US$60 is US$6.\n\nWhat do you get when you subtract US$6 from US$60?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "60 - 6 = 54 dollars",
+          "tutor": "Excellent work! You found the first reduction correctly, then applied the 10% to the new price of US$60, not the original US$80. The final price is US$54.",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "25% + 10% = 35%, so it is 52 dollars",
+          "tutor": "The second 10% is taken off which price: the original one, or the price after the first sale?\n\nTry working out the first reduction first. What is 25% of US$80?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-pythagoras-ladder~3": {
+      "right": [
+        {
+          "learner": "It is a right-angled triangle and the ladder is the hypotenuse",
+          "tutor": "That is exactly right. The wall, ground and ladder form a right-angled triangle, with the ladder as the hypotenuse.\n\nCan you write the Pythagoras equation for this triangle using $h$ for the height up the wall?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "h^2 = 10^2 - 2.8^2",
+          "tutor": "That is correct. Now work out $10^2 - 2.8^2$ and then take the square root to find $h$.\n\nWhat do you get?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "h = 9.6 m",
+          "tutor": "Well done! You found the height correctly: the ladder reaches 9.6 m up the wall.\n\nYou recognised the right-angled triangle, used Pythagoras, and solved for $h$. Excellent work!",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "The height is 92.16 m",
+          "tutor": "Is 92.16 the height, or the height squared? Could a 10 m ladder reach that high?\n\nTake another look at $h^2 = 92.16$. What do you need to do to find $h$?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-ratio-sharing~2": {
+      "right": [
+        {
+          "learner": "There are 8 parts, so one part is 72 ÷ 8 = 9",
+          "tutor": "That is correct. Rudo has 3 parts. What is 3 times 9?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "Rudo gets 3 × 9 = 27 dollars",
+          "tutor": "Well done! You found the total parts, worked out one part, and multiplied by Rudo's 3 parts. Rudo gets US$27.",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "Rudo gets 45 dollars",
+          "tutor": "Which number in the ratio belongs to Rudo? That will tell you how many parts she gets.Which number in the ratio belongs to Rudo? That will tell you how many parts she gets.",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-circumference~3": {
+      "right": [
+        {
+          "learner": "C = 2πr",
+          "tutor": "That formula is correct. Now substitute $r = 28$ and $\\pi = \\frac{22}{7}$ into it.\n\nWhat do you get when you multiply $2 \\times \\frac{22}{7} \\times 28$?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "2 × 22/7 × 28 = 176 cm",
+          "tutor": "Well done! You used the formula correctly and substituted the radius and $\\pi$ properly. Your calculation gives $176$ cm, which is the circumference of the table top.\n\nGreat work!",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "2464 cm",
+          "tutor": "That is not right yet. Circumference is the distance around the edge. Is that a length or an area? What formula do we use for the distance around a circle?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-probability-beads~4": {
+      "right": [
+        {
+          "learner": "There are 20 beads altogether",
+          "tutor": "That's right! There are 20 beads altogether, and 7 of them are red.\n\nHow many beads would you write on the bottom of the fraction for the probability of picking a red bead?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "7/20",
+          "tutor": "Well done! That's exactly right. The probability of picking a red bead is $\\frac{7}{20}$.\n\nWould you like to try another probability question, or is there anything else you'd like to go over?",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "7/13",
+          "tutor": "Probability compares the red beads with which beads: only the blue ones, or all of them? Think about how many beads there are altogether. Your move now.",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-simple-interest~5": {
+      "right": [
+        {
+          "learner": "4% of 700 is 28 dollars a year",
+          "tutor": "That is correct. One year's interest is US$28.\n\nHow can you use that to find the interest for 5 years?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "28 × 5 = 140 dollars",
+          "tutor": "Well done! You found one year's interest and multiplied by 5, so the total interest is US$140. That is exactly right.",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "She will have 840 dollars",
+          "tutor": "Is that the interest she earns, or all the money in the account after 5 years? Try working out just the interest for one year first. What is 4% of 700?Is that the interest she earns, or all the money in the account after 5 years? Try working out just the interest for one year first. What is 4% of 700?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "physics-average-speed~1": {
+      "right": [
+        {
+          "learner": "speed = distance ÷ time",
+          "tutor": "That is the right formula. Now, what do you get when you divide 180 by 2.5?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "180 ÷ 2.5 = 72 km/h",
+          "tutor": "Well done! You used the correct formula and found the average speed is 72 km/h.",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "180 × 2.5 = 450",
+          "tutor": "That isn't right yet. If you drive for longer to cover the same distance, should your speed go up or down? Think about what that means for using distance and time. Your move now.That isn't right yet. If you drive for longer to cover the same distance, should your speed go up or down? Think about what that means for using distance and time. Your move now.",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "physics-work-done~4": {
+      "right": [
+        {
+          "learner": "Work done = force × distance",
+          "tutor": "That is exactly right. Now, what do you get when you multiply 75 by 4?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "75 × 4 = 300 J",
+          "tutor": "Well done! You used the formula correctly and got 300 J. That is the work done.",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "75 ÷ 4 = 18.75",
+          "tutor": "If you pushed the box twice as far, would you do more work or less? That will help you see whether to multiply or divide. What is the formula for work done?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "accounts-equation~3": {
+      "right": [
+        {
+          "learner": "capital = assets - liabilities",
+          "tutor": "That formula is correct. Now, what do you get when you subtract 7 600 from 20 000?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "20 000 - 7 600 = 12 400 dollars",
+          "tutor": "Well done! You used the formula correctly and worked out the subtraction. The owner's capital is US$12 400.",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "20 000 + 7 600 = 27 600",
+          "tutor": "Liabilities are money the business owes to others. Does that belong to the owner?\n\nWhat is the formula for owner's capital?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "accounts-profit-percentage~2": {
+      "right": [
+        {
+          "learner": "Profit is 620 - 500 = 120 dollars",
+          "tutor": "That is correct. Well done.\n\nNow, to find the profit as a percentage of the cost price, what should you divide the profit by before multiplying by 100?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "120 ÷ 500 × 100 = 24%",
+          "tutor": "Excellent! You have worked it all out correctly. The profit is US$120, and as a percentage of the cost price it is 24%. Well done!",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "120 ÷ 620 × 100 = 19.4%",
+          "tutor": "The question asks for the profit as a percentage of which price?\n\nYour move now.The question asks for the profit as a percentage of which price?\n\nYour move now.",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "computing-denary-binary~2": {
+      "right": [
+        {
+          "learner": "43 = 32 + 8 + 2 + 1",
+          "tutor": "That is exactly right. Now write 1 under each place value you used and 0 under the ones you did not use. What do you get?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "101011",
+          "tutor": "Well done, that is correct! You used 32, 8, 2 and 1, and left 16 and 4 as zeros. Great work.",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "110101",
+          "tutor": "That is not right yet. When you divide by 2 repeatedly, which remainder gives the 1s place: the first one or the last one?That is not right yet. When you divide by 2 repeatedly, which remainder gives the 1s place: the first one or the last one?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "computing-binary-denary~3": {
+      "right": [
+        {
+          "learner": "The place values are 16, 8, 4, 2, 1 so 16 + 4 + 2",
+          "tutor": "That part is right. You have added the place values where there is a 1. What is $16 + 4 + 2$?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "22",
+          "tutor": "Well done! You correctly used the place values 16, 8, 4, 2, 1 and added 16 + 4 + 2 to get 22.",
+          "move": "close",
+          "met": [
+            "M1",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "13",
+          "tutor": "That is not right yet. Look at the place values again: which bit is worth the most, the one on the left or the one on the right?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    }
+  }
+}

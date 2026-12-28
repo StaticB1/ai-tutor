@@ -48,6 +48,11 @@ describe("plainText", () => {
 });
 
 describe("reportShareText", () => {
+  it("says which question it was when the learner had new numbers", () => {
+    const shared = reportShareText({ ...report, question: "Solve $4(x - 3) = 3x + 6$ for US\\$5." });
+    expect(shared).toContain("With new numbers: Solve 4, open bracket, x minus 3, close bracket, equals 3x plus 6 for US$5.");
+    expect(reportShareText(report)).not.toContain("With new numbers");
+  });
   const text = reportShareText(report);
   it("has the title, the chosen facts, summary, mistakes and link", () => {
     expect(text).toContain("My AI Tutor report: Solving linear equations");

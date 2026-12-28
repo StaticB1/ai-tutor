@@ -12,6 +12,7 @@ import { store, useStore, type SavedLine, type SavedSession } from "@/lib/client
 import { speak, speechAvailable, stopSpeaking } from "@/lib/client/speech";
 import { helpLine } from "@/lib/help-line";
 import { nextQuestion } from "@/lib/next-question";
+import { nextVariant, resume } from "@/lib/variant-choice";
 import type { PublicItem } from "@/lib/tutor/types";
 
 interface Meta {
@@ -35,9 +36,14 @@ function looksLikeMaths(text: string): boolean {
   return text.length <= 60 && /[=<>≤≥]/.test(text) && /^[\d\sa-z+\-−×÷*/^().,=<>≤≥²³√π%°$]+$/i.test(text);
 }
 
-interface Props {
+interface Shown {
   item: PublicItem;
   questionHtml: string;
+}
+
+interface Props extends Shown {
+  /** the same question with new numbers, in the order they are offered; empty when there are none */
+  variants: Shown[];
   all: Meta[];
 }
 
@@ -45,10 +51,16 @@ interface Props {
 export function TutorSession(props: Props) {
   const saved = useStore(() => ({ session: store.session(props.item.id), canSpeak: speechAvailable() }));
   if (!saved) return <div className="min-h-[70vh]" aria-busy="true" />;
-  return <Session {...props} saved={saved.session} canSpeak={saved.canSpeak} />;
+  const { item, questionHtml, variants, all } = props;
+  return <Session originalId={item.id} start={resume({ item, questionHtml }, variants, saved.session)} variants={variants} all={all} canSpeak={saved.canSpeak} />;
 }
 
-function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: SavedSession | null; canSpeak: boolean }) {
+function Session({ originalId, start, variants, all, canSpeak }: { originalId: string; start: { current: Shown; saved: SavedSession | null }; variants: Shown[]; all: Meta[]; canSpeak: boolean }) {
+  // What the browser remembers (the unfinished chat, the finished result, the next question) goes by the
+  // original's id; what the server marks and says goes by item.id, which names the numbers in use.
+  const [{ item, questionHtml }, setCurrent] = useState(start.current);
+  const saved = start.saved;
+  const variantId = item.id === originalId ? undefined : item.id;
   const [lines, setLines] = useState<SavedLine[]>(saved?.lines ?? []);
   const [token, setToken] = useState<string | null>(saved?.token ?? null);
   const [progress, setProgress] = useState(saved?.progress ?? { met: 0, needed: item.pointsNeeded });
@@ -74,6 +86,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
   const finished = useStore(store.finished);
   const composer = useRef<ComposerHandle>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const questionRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -109,9 +122,9 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
 
   // Save after every change, so a refresh or a dropped connection loses nothing.
   useEffect(() => {
-    if (lines.length === 0 && !token) return;
-    store.saveSession({ itemId: item.id, lines, token, progress, hints, solution, helpLeft: helpLeft ?? undefined, canReveal: revealable, revealed, updatedAt: Date.now() });
-  }, [item.id, lines, token, progress, hints, solution, helpLeft, revealable, revealed]);
+    if (lines.length === 0 && !token && !variantId) return;
+    store.saveSession({ itemId: originalId, variantId, lines, token, progress, hints, solution, helpLeft: helpLeft ?? undefined, canReveal: revealable, revealed, updatedAt: Date.now() });
+  }, [originalId, variantId, lines, token, progress, hints, solution, helpLeft, revealable, revealed]);
 
   // "/" jumps to the answer box, as on many learning sites.
   useEffect(() => {
@@ -205,7 +218,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
         setSolution(data.solutionHtml);
         if (!data.revealed) setCelebrate(true);
         store.markFinished({
-          itemId: item.id,
+          itemId: originalId,
           subject: item.subject,
           points: data.progress.met,
           needed: data.progress.needed,
@@ -229,10 +242,10 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
     }
   }
 
-  function restart() {
-    if (lines.length && !window.confirm("Start this question again? Your chat for it will be cleared.")) return;
+  /** Clears the chat and starts from the top. */
+  function startOver() {
     stopSpeaking();
-    store.clearSession(item.id);
+    store.clearSession(originalId);
     setLines([]);
     setToken(null);
     setProgress({ met: 0, needed: item.pointsNeeded });
@@ -247,6 +260,26 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
     setErrorText(null);
   }
 
+  /** The same question with the same numbers. */
+  function restart() {
+    if (lines.length && !window.confirm("Start this question again? Your chat for it will be cleared.")) return;
+    startOver();
+  }
+
+  /** The same question with new numbers. They came with the page, so this works offline too. */
+  function takeNewNumbers() {
+    const next = nextVariant(variants, item.id);
+    if (!next || !window.confirm("Try this question with new numbers? Your chat for it will be cleared.")) return;
+    startOver();
+    setTalking(false);
+    setCurrent(next);
+    // The button has gone with the finished panel, so go to what changed: the question.
+    requestAnimationFrame(() => {
+      questionRef.current?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   const learnerCount = lines.filter((l) => l.role === "learner").length;
   const quickReplies = useMemo(() => {
     if (solution) return [];
@@ -258,10 +291,10 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
   // The next question follows from how this one went: more of the same where help was needed, a step on where it was not.
   const next = useMemo(() => {
     const attempt = solution ? { points: progress.met, needed: progress.needed, hintsUsed: hints.used, withHelp: revealed } : null;
-    const pick = nextQuestion(all, finished ?? {}, item.id, attempt);
+    const pick = nextQuestion(all, finished ?? {}, originalId, attempt);
     const topic = pick && all.find((i) => i.id === pick.id)?.topic;
     return pick && topic ? { ...pick, topic } : null;
-  }, [all, finished, item.id, solution, progress.met, progress.needed, hints.used, revealed]);
+  }, [all, finished, originalId, solution, progress.met, progress.needed, hints.used, revealed]);
   const help = !solution && helpLeft !== null ? helpLine(helpLeft) : null;
 
   useEffect(() => {
@@ -380,7 +413,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
           </div>
 
           <div id="q-body" className={`${questionOpen ? "block" : "hidden"} lg:block mt-3 sm:mt-4 lg:mt-5`}>
-            <div className="question text-[1.15rem] sm:text-[1.7rem] lg:text-[2.05rem] leading-snug text-ink" dangerouslySetInnerHTML={{ __html: questionHtml }} />
+            <div ref={questionRef} tabIndex={-1} className="question outline-none text-[1.15rem] sm:text-[1.7rem] lg:text-[2.05rem] leading-snug text-ink" dangerouslySetInnerHTML={{ __html: questionHtml }} />
             <div className="border-t border-line mt-3 pt-3 lg:mt-5 lg:pt-4 text-text-2">{item.marks} marks</div>
           </div>
 
@@ -470,7 +503,8 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
                 solution={solution}
                 next={next}
                 onReport={() => setReportOpen(true)}
-                onRestart={restart}
+                onRestart={variants.length ? takeNewNumbers : restart}
+                newNumbers={variants.length > 0}
                 token={token}
               />
             )}
@@ -560,6 +594,7 @@ function Session({ item, questionHtml, all, saved, canSpeak }: Props & { saved: 
           token={token}
           history={lines.map(({ role, text }) => ({ role, text }))}
           title={item.topic}
+          question={variantId ? { text: item.question, html: questionHtml } : undefined}
           subtitle={`${item.subject} · ${item.level}`}
         />
       )}
@@ -601,6 +636,7 @@ function Finished({
   next,
   onReport,
   onRestart,
+  newNumbers,
   token,
 }: {
   revealed: boolean;
@@ -611,6 +647,8 @@ function Finished({
   next: { id: string; topic: string; reason: string } | null;
   onReport: () => void;
   onRestart: () => void;
+  /** onRestart brings the same question with new numbers */
+  newNumbers: boolean;
   token: string | null;
 }) {
   const praise = revealed
@@ -668,7 +706,7 @@ function Finished({
             <Icon.flag size={16} /> Report for my teacher
           </button>
           <button type="button" className="btn btn-outline" onClick={onRestart}>
-            <Icon.refresh size={16} /> Try again
+            <Icon.refresh size={16} /> {newNumbers ? "Try again with new numbers" : "Try again"}
           </button>
         </div>
       </section>
