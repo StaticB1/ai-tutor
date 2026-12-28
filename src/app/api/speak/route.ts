@@ -20,8 +20,8 @@ export const maxDuration = 60;
 // is back) so the browser stops asking until then. A failed request costs no credits, so a retry is free.
 //
 // Fixed lines (each question's opening, the "let me think" fillers) are asked for by name with GET
-// and may be cached by the CDN (30 days) and the browser (a day), so they play at once and cost no credits
-// after the first time.
+// and kept in the server's memory and the browser's cache (for a day), so they play at once and cost no
+// credits after the first time.
 
 const Body = z.object({ text: z.string().min(1).max(1200) });
 
@@ -121,14 +121,13 @@ function keptAudio(made: { audio: ArrayBuffer; voice: string }) {
     headers: {
       "Content-Type": "audio/mpeg",
       "Cache-Control": `public, max-age=${DAY_SECONDS}`,
-      // The CDN keeps them for 30 days (a deploy empties it anyway); browsers for a day, so a change of voice reaches them soon.
-      "Vercel-CDN-Cache-Control": `max-age=${30 * DAY_SECONDS}`,
+      // Browsers keep them for a day, so a change of voice reaches them soon.
       "X-Voice": made.voice,
     },
   });
 }
 
-/** A fixed line by name: made once, then served from memory, the CDN or the browser's cache. */
+/** A fixed line by name: made once, then served from server memory or the browser's cache. */
 export async function GET(req: Request) {
   const key = new URL(req.url).searchParams.get("line") ?? "";
   const text = fixedLine(key);

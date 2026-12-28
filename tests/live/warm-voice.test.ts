@@ -1,5 +1,5 @@
 // Asks the live site for every fixed talk-mode line (each question's opening and the fillers), so
-// the CDN holds them before anyone opens talk mode. A new deployment starts with an empty cache.
+// the server's memory holds them before anyone opens talk mode. A restart or deploy empties it.
 //
 // TUTOR_WARM_VOICE=1 npm run eval -- tests/live/warm-voice.test.ts   (TUTOR_SITE to warm another host)
 
@@ -17,7 +17,7 @@ describe.runIf(process.env.TUTOR_WARM_VOICE === "1")("warm the talk-mode voice c
       const t = Date.now();
       const res = await fetch(`${SITE}/api/speak?line=${key}`);
       await res.arrayBuffer();
-      results.push(`${res.status} ${res.headers.get("x-vercel-cache") ?? "-"} ${res.headers.get("x-voice") ?? "-"} ${Date.now() - t}ms ${key}`);
+      results.push(`${res.status} ${res.headers.get("x-voice") ?? "-"} ${Date.now() - t}ms ${key}`);
     }
     console.log(results.join("\n"));
     expect(results.filter((r) => !r.startsWith("200"))).toEqual([]);

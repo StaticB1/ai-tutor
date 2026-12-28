@@ -1,6 +1,6 @@
 // Fixed lines the tutor says in talk mode. Each has a key, so the browser can ask for it by name
-// (GET /api/speak?line=<key>) and the CDN can keep the audio: after the first time it plays at once
-// and costs no voice credits.
+// (GET /api/speak?line=<key>), kept in the server's memory and by the browser: after the first time
+// it plays at once and costs no voice credits.
 
 export interface Line {
   /** set for fixed lines only */

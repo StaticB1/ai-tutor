@@ -2,7 +2,7 @@
 
 ## Status
 **Overall:** live
-**Last Updated:** 2026-12-25 KST
+**Last Updated:** 2026-12-28 KST
 
 **Hosting (since 2026-11-13):** moved from Vercel to Statotech's own server in Frankfurt. A push to `main` deploys it: the server builds the new version and keeps the old one if the build or its health check fails. Vercel deploy steps elsewhere in this file no longer apply.
 
@@ -13,7 +13,7 @@
 ---
 
 ## Current Sprint / Focus
-- **Submitted** to the Nebius × NVIDIA Global AI Hackathon on 2026-10-30 (Best Apps and Agents, entrant Statotech Systems): https://devpost.com/software/ai-tutor-6cstrp, video https://youtu.be/BGVQU2_2Q6w. Judging runs 2026-12-02 to 12-16 KST; keep the demo up and funded until then.
+- **Submitted** to the Nebius × NVIDIA Global AI Hackathon on 2026-10-30 (Best Apps and Agents, entrant Statotech Systems): https://devpost.com/software/ai-tutor-6cstrp, video https://youtu.be/BGVQU2_2Q6w. Judging is over (it ran to 2026-12-16 KST); winners are named about 2027-01-11. Keep the demo up and funded until then.
 
 ---
 
@@ -44,12 +44,12 @@
 ---
 
 ## Up Next
-1. Keep tutor.statotec.com up and funded through judging (2026-12-02 to 12-16 KST): Token Factory balance, ElevenLabs characters (about 37,000 left on 2026-10-30; Murf takes over if they run out), Tavily credits (4,125).
-2. After judging: decide what to build next (real item banks with a school, Shona and Ndebele).
+1. Keep tutor.statotec.com up and funded until the winners are named, about 2027-01-11: Token Factory balance, Cartesia credits (the voice since 2026-12-25; the phone's own voice behind it), Tavily credits (4,125 on 2026-10-30).
+2. After the winners are named: decide what to build next (real item banks with a school, Shona and Ndebele).
 
 ---
 
 ## Blockers
-- Replace the Token Factory API key: it was printed into a local Claude session log on 2026-10-28. Nothing was published. Nothing else blocks the submission.
+- Replace the Token Factory API key: it was printed into a local Claude session log on 2026-10-28. Nothing was published.
 - Voice: nothing blocks it. Since 2026-12-25 the tutor speaks through Cartesia on a plan that allows commercial use, with the phone's own voice behind it.
 - Token Factory balance was USD 49.83 on 2026-10-27; not re-checked since today's test runs.

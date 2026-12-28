@@ -33,7 +33,7 @@ let skipServerUntil = 0;
 
 /**
  * The natural voice for a line (Cartesia or Murf, via /api/speak), or null if none can speak now.
- * A fixed line is asked for by name, so the CDN and the browser can keep it.
+ * A fixed line is asked for by name, so the server's memory and the browser can keep it.
  */
 async function naturalVoice(line: Line): Promise<Blob | null> {
   if (Date.now() < skipServerUntil) return null;
