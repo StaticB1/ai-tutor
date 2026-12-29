@@ -2,7 +2,7 @@
 
 ## Status
 **Overall:** live
-**Last Updated:** 2026-12-28 KST
+**Last Updated:** 2026-12-29 KST
 
 **Hosting (since 2026-11-13):** moved from Vercel to Statotech's own server in Frankfurt. A push to `main` deploys it: the server builds the new version and keeps the old one if the build or its health check fails. Vercel deploy steps elsewhere in this file no longer apply.
 
@@ -52,6 +52,6 @@
 ---
 
 ## Blockers
-- Replace the Token Factory API key: it was printed into a local Claude session log on 2026-10-28. Nothing was published.
+- (Cleared 2026-12-29) The Token Factory API key stays: it was only printed into a private local log, and Blessing decided on 2026-10-31 that this needs no replacement.
 - Voice: nothing blocks it. Since 2026-12-25 the tutor speaks through Cartesia on a plan that allows commercial use, with the phone's own voice behind it.
 - Token Factory balance was USD 49.83 on 2026-10-27; not re-checked since today's test runs.
