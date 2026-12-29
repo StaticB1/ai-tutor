@@ -67,6 +67,8 @@ export interface PublicItem {
 export interface TutorState {
   v: 1;
   itemId: string;
+  /** random id of this conversation, for the message limit; missing in tokens saved before it existed */
+  cid?: string;
   /** marking point ids the learner has shown */
   met: string[];
   /** how many hints from the ladder have been used */

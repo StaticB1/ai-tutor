@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { callModel } from "@/lib/tutor/model";
 import { readWorking } from "@/lib/tutor/vision";
-import { allow, allowToday, clientKey } from "@/lib/rate-limit";
+import { allow, clientKey, connectionKey, spendToday } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -17,7 +17,7 @@ const Body = z.object({
 export async function POST(req: Request) {
   if (process.env.TUTOR_DISABLED === "1") return Response.json({ error: "The tutor is resting. Please try again later." }, { status: 503 });
   // Photos cost more than text, so they get their own, tighter limit.
-  if (!allow(`img:${clientKey(req)}`, Number(process.env.TUTOR_PHOTOS_PER_10_MIN ?? 10)) || !allowToday()) {
+  if (!allow(`img:${clientKey(req)}`, Number(process.env.TUTOR_PHOTOS_PER_10_MIN ?? 10)) || spendToday(connectionKey(req)) !== "ok") {
     return Response.json({ error: "That's a lot of photos. Type your working for now, or try again in a few minutes." }, { status: 429 });
   }
   const parsed = Body.safeParse(await req.json().catch(() => null));

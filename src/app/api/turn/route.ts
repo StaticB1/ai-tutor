@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { getItem } from "@/content/items";
-import { canReveal, helpLeft, MAX_LEARNER_CHARS, needed, revealTurn, takeTurn } from "@/lib/tutor/engine";
+import { callsModel, canReveal, helpLeft, MAX_LEARNER_CHARS, needed, revealTurn, takeTurn } from "@/lib/tutor/engine";
 import { callModel } from "@/lib/tutor/model";
-import { newState, open, seal } from "@/lib/tutor/state";
-import { allow, allowToday, clientKey } from "@/lib/rate-limit";
+import { newState, open, seal, withConversationId } from "@/lib/tutor/state";
+import { allow, connectionKey, DAY_MESSAGE, LIMITS, spendToday } from "@/lib/rate-limit";
 import { renderMaths } from "@/lib/render-maths";
 
 export const runtime = "nodejs";
@@ -23,8 +23,10 @@ const Body = z.object({
 
 export async function POST(req: Request) {
   if (process.env.TUTOR_DISABLED === "1") return Response.json({ error: "The tutor is resting. Please try again later." }, { status: 503 });
-  if (!allow(clientKey(req))) return Response.json({ error: "That's a lot of messages. Take a short break and try again in a few minutes." }, { status: 429 });
-  if (!allowToday()) return Response.json({ error: "The tutor has had a very busy day. Please come back tomorrow." }, { status: 429 });
+  const address = connectionKey(req);
+  if (!allow(`turn-address:${address}`, LIMITS.turnsPerAddress())) {
+    return Response.json({ error: "Many people on this connection are using the tutor right now. Please try again in a few minutes." }, { status: 429 });
+  }
 
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
@@ -33,8 +35,18 @@ export async function POST(req: Request) {
 
   const item = getItem(itemId);
   if (!item) return Response.json({ error: "No such question" }, { status: 404 });
-  const state = token ? open(token) : newState(item.id);
-  if (!state || state.itemId !== item.id) return Response.json({ error: "This session has expired. Please start the question again." }, { status: 400 });
+  const opened = token ? open(token) : newState(item.id);
+  if (!opened || opened.itemId !== item.id) return Response.json({ error: "This session has expired. Please start the question again." }, { status: 400 });
+
+  // The id comes only from a token we signed, so nobody can make up an allowance of their own.
+  const state = withConversationId(opened);
+  if (!allow(`turn:${state.cid}`, LIMITS.turnsPerConversation())) {
+    return Response.json({ error: "That's a lot of messages. Take a short break and try again in a few minutes." }, { status: 429 });
+  }
+  if (action === "message" && callsModel(state)) {
+    const today = spendToday(address);
+    if (today !== "ok") return Response.json({ error: DAY_MESSAGE[today] }, { status: 429 });
+  }
 
   try {
     const r = action === "reveal" ? revealTurn(item, state) : await takeTurn(callModel, item, state, history, message);

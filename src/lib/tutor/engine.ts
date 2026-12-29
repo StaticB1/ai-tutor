@@ -33,6 +33,11 @@ export function needed(item: Item): number {
   return Math.min(item.pointsNeeded ?? item.markingPoints.length, item.markingPoints.length);
 }
 
+/** False when the reply is written by code alone: the question is finished, or the chat has run its length. */
+export function callsModel(state: Pick<TutorState, "done" | "turns">): boolean {
+  return !state.done && state.turns < MAX_TURNS;
+}
+
 /** Help still to come before the answer may be shown: unused hints plus unshown worked steps (never the last). */
 export function helpLeft(item: Item, state: Pick<TutorState, "hintLevel" | "stepsShown">): number {
   const hints = Math.max(0, item.hints.length - state.hintLevel);

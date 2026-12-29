@@ -137,7 +137,7 @@ The hero, subject and finish illustrations in `public/illustrations/` were made 
 
 - English only. Shona and Ndebele are not supported yet.
 - The model can still be wrong about a step. The teacher view is there so a person checks.
-- The rate limit is per server instance, which slows abuse of a public demo rather than stopping it.
+- Messages are limited per conversation (40 in 10 minutes) and, more widely, per internet address (400), so a class on one connection can work together. The limits are per server instance, which slows abuse of a public demo rather than stopping it.
 
 ## Licence
 
