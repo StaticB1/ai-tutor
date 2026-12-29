@@ -21,6 +21,6 @@ describe.runIf(process.env.TUTOR_RUN_EXPLORE === "1")("real-life cards", () => {
       console.log(`\n${item.id} (${sources.length} results)\n${cards.map((c) => `  [${c.site}] ${c.title}: ${c.text}`).join("\n") || "  (no cards)"}`);
     }
     mkdirSync("eval-results", { recursive: true });
-    writeFileSync(`eval-results/explore-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ when: new Date().toISOString(), report }, null, 2));
+    writeFileSync(`eval-results/explore-${new Date().toISOString().slice(0, 10)}${process.env.TUTOR_EVAL_PART ? `-${process.env.TUTOR_EVAL_PART}` : ""}.json`, JSON.stringify({ when: new Date().toISOString(), report }, null, 2));
   });
 });

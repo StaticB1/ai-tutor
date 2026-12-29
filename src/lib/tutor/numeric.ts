@@ -6,7 +6,9 @@ import type { FinalAnswer } from "./types";
 export function numbersIn(text: string): number[] {
   const cleaned = text
     .replace(/(\d)[ ,](?=\d{3}\b)/g, "$1") // thousands separators
-    .replace(/[−–]/g, "-");
+    .replace(/[−–]/g, "-")
+    // the power in a unit is not a number: 50 m^2, 50 cm2, 2.7 g/cm^3
+    .replace(/(?<![a-z])(mm|cm|km|m)(?:\^\{?[23]\}?|[23](?![\d.]))/gi, "$1");
   const out: number[] = [];
   const re = /-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?/g;
   for (const m of cleaned.matchAll(re)) {
@@ -33,8 +35,8 @@ function norm(s: string): string {
 
 /** Did this text state the final answer? For numbers the last number wins, so "x = 17" and "17" both count, but "is it 12 or 17?" counts only if 17 is last. */
 export function statesAnswer(text: string, answer: FinalAnswer): boolean {
-  // "12 or 17?" is a list of guesses, not an answer.
-  const hedged = /\bor\b/i.test(text);
+  // "12 or 17?" is a list of guesses, not an answer. The "or" in "without like or as" is not a guess.
+  const hedged = /\bor\b/i.test(text.replace(/\b(like|as)\W+or\W+(like|as)\b/gi, "$1"));
   if (answer.kind === "number") {
     const nums = numbersIn(text);
     if (nums.length === 0) return false;

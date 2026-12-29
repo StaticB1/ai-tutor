@@ -67,10 +67,10 @@ const given = (item: Item) => numbersIn(item.question);
 const original = (item: Item) => splitId(item.id)!.original;
 
 describe("questions with new numbers", () => {
-  it("has five for each of the 13 calculation questions, and still 21 questions", () => {
+  it("has five for each of the 13 calculation questions, and still 40 questions", () => {
     expect(VARIANT_IDS).toHaveLength(13);
     expect(all).toHaveLength(65);
-    expect(ITEMS).toHaveLength(21);
+    expect(ITEMS).toHaveLength(40);
     expect(Object.keys(SOLVE).sort()).toEqual([...VARIANT_IDS].sort());
   });
 

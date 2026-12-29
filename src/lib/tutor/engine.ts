@@ -203,7 +203,7 @@ export async function takeTurn(call: ModelCall, item: Item, state: TutorState, h
 
   // The screen and the marker do not depend on each other, so they run together; the marking is
   // simply thrown away when the screen stops the message. Saves one model round trip per turn.
-  const [safety, a] = await Promise.all([screen(call, learner), assess(call, item, state, history, learner, (e) => errors.push(`assess: ${e}`))]);
+  const [safety, a] = await Promise.all([screen(call, learner, item.question), assess(call, item, state, history, learner, (e) => errors.push(`assess: ${e}`))]);
   if (!safety.safe) {
     const s = { ...state, turns: state.turns + 1, flagged: state.flagged || safety.urgent };
     return { reply: safety.urgent ? SAFEGUARDING_REPLY : KEEP_TO_TOPIC_REPLY, state: s, solution: null, trace: { ...base, move: safety.urgent ? "safeguarding" : "keep_to_topic" } };

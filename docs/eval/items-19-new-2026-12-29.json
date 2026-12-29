@@ -1,0 +1,847 @@
+{
+  "when": "2026-12-29T06:26:05.032Z",
+  "problems": [],
+  "report": {
+    "maths-compound-area": {
+      "right": [
+        {
+          "learner": "The whole garden is 9 × 6 = 54 square metres",
+          "tutor": "Well done! The whole garden is $54$ m².\n\nNow, what is the area of the square taken out for the water tank? Its sides are $2$ m.",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "The tank takes 2 × 2 = 4 square metres",
+          "tutor": "That's correct! The tank takes $4$ m².\n\nNow, how do we find the area left for planting?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "54 - 4 = 50 m^2",
+          "tutor": "Excellent! You found the area left for planting: $50$ m². You worked out the whole garden, subtracted the tank, and got the right answer. Well done!",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "54 + 4 = 58",
+          "tutor": "The tank takes up part of the garden, so the planting space should be smaller than the whole rectangle. What should you do with the 4 m² instead of adding it?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-mean-goals": {
+      "right": [
+        {
+          "learner": "0 + 3 + 8 + 3 = 14 goals",
+          "tutor": "That is correct. Well done.\n\nTo find the mean, you now need the total number of matches. How many matches were played altogether?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "They played 2 + 3 + 4 + 1 = 10 matches",
+          "tutor": "That is correct. You have 14 goals in 10 matches.\n\nWhat do you get when you divide 14 by 10?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "14 ÷ 10 = 1.4",
+          "tutor": "Well done! You found the total goals, the total matches, and divided them correctly. The mean is 1.4 goals per match.",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "0 + 1 + 2 + 3 = 6 and 6 ÷ 4 = 1.5",
+          "tutor": "That doesn't count how often each score happened. The team scored 2 goals in how many different matches? Does your total count all of them?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-indices": {
+      "right": [
+        {
+          "learner": "3^5 × 3^2 = 3^7",
+          "tutor": "That is correct. When you multiply powers with the same base, you add the indices.\n\nNow you need to divide $3^7$ by $3^4$. What do you do to the indices when dividing powers with the same base?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "3^7 ÷ 3^4 = 3^3",
+          "tutor": "That is correct. When dividing powers with the same base, you subtract the indices.\n\nNow write $3^3$ as an ordinary number. What is $3 \\times 3 \\times 3$?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "3 × 3 × 3 = 27",
+          "tutor": "Well done! You have simplified the expression correctly and written the answer as an ordinary number. Your final answer is 27.",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "3^10 ÷ 3^4 = 3^6 = 729",
+          "tutor": "I can see you subtracted the bottom power, which is right for division. But let's look at the top part.\n\nWrite $3^5$ and $3^2$ out in full as 3s multiplied together. How many 3s are there altogether?",
+          "move": "probe",
+          "met": [
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-simultaneous-equations": {
+      "right": [
+        {
+          "learner": "2p + 3d = 5.40 and 4p + d = 6.80",
+          "tutor": "Those two equations are correct. To remove one unknown, you could double the first equation, then subtract the second. What do you get when you double $2p + 3d = 5.40$?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "Double the first: 4p + 6d = 10.80, subtract the second: 5d = 4.00 so d = 0.80",
+          "tutor": "That is right. Now use $d = 0.80$ in one of your original equations to find $p$. Which equation will you use?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "2p = 5.40 - 2.40 = 3.00 so a pie costs 1.50",
+          "tutor": "Well done! You found that one pie costs US$1.50. You wrote the equations, removed one unknown, and solved for the price of a pie. Great work!",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "0.80 dollars",
+          "tutor": "That is the cost of one drink. The question asks for the cost of one pie, so you need to go back to your equations and find $p$.\n\nWhich of the two things does the question ask you to price?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "maths-gradient": {
+      "right": [
+        {
+          "learner": "The change in y is 13 - 3 = 10",
+          "tutor": "That is correct.\n\nNow, what is the change in $x$ from $-1$ to $3$?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [
+            "point M2"
+          ],
+          "fallback": false
+        },
+        {
+          "learner": "The change in x is 3 - (-1) = 4",
+          "tutor": "That is correct.\n\nNow, how do we find the gradient from the change in $y$ and the change in $x$?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "10 ÷ 4 = 2.5",
+          "tutor": "Well done! You found the change in $y$ as $10$, the change in $x$ as $4$, and divided them to get the gradient $2.5$. That is exactly what the question asked for.",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "4 ÷ 10 = 0.4",
+          "tutor": "Gradient tells you how far the line goes up for each 1 it goes across. Which change belongs on top?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "science-separating-salt": {
+      "right": [
+        {
+          "learner": "Put the mixture in water and stir so the salt dissolves but the sand does not",
+          "tutor": "That is a good start. The salt dissolves, but the sand stays as solid grains.\n\nWhat could you do next to separate the sand from the salty water?",
+          "move": "probe",
+          "met": [
+            "S1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "Pour it through filter paper, the sand stays behind and the salty water goes through",
+          "tutor": "That is right. The sand stays behind and the salty water passes through.\n\nNow, how could you get dry salt from that salty water?",
+          "move": "probe",
+          "met": [
+            "S1",
+            "S2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "Heat the salty water until the water evaporates and the salt is left",
+          "tutor": "Well done! You have shown all three steps: dissolving the salt, filtering out the sand, and evaporating the water to leave clean, dry salt.",
+          "move": "close",
+          "met": [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "Put the dry sand and salt through a sieve and the salt comes out clean",
+          "tutor": "The grains of salt and sand are nearly the same size. What is different about them that you could use instead?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "science-exercise-breathing": {
+      "right": [
+        {
+          "learner": "Her muscles need more energy so the cells respire faster",
+          "tutor": "That is a great start. Her working muscles do need more energy, so they respire faster.\n\nWhat does faster respiration need more of, and what extra gas does it make that must leave the body?",
+          "move": "probe",
+          "met": [
+            "E"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "The cells need more oxygen so she breathes in more",
+          "tutor": "Keep going. Which part of the question have you not answered yet, and how could you start it?",
+          "move": "probe",
+          "met": [
+            "E",
+            "O"
+          ],
+          "blocked": [
+            "term \"carbon dioxide\"",
+            "term \"carbon dioxide\""
+          ],
+          "fallback": true
+        },
+        {
+          "learner": "She also has to get rid of the extra carbon dioxide they make",
+          "tutor": "You have now explained all three parts: more energy means faster respiration, more oxygen is needed, and extra carbon dioxide must be removed. Well done!",
+          "move": "close",
+          "met": [
+            "E",
+            "O",
+            "C"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "Because she is tired and hot",
+          "tutor": "Being tired is how she feels. What do her leg muscles need more of when they work hard?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "physics-density-stone": {
+      "right": [
+        {
+          "learner": "The volume of the stone is 90 - 40 = 50",
+          "tutor": "Well done! The volume of the stone is $50\\text{ cm}^3$.\n\nNow, what formula links density, mass and volume?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "density = mass ÷ volume",
+          "tutor": "That's correct. Now use the mass $135\\text{ g}$ and the volume $50\\text{ cm}^3$ to find the density. What do you get?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "135 ÷ 50 = 2.7 g/cm^3",
+          "tutor": "That's correct! You found the volume from the rise in water, then used density = mass ÷ volume to get $2.7\\text{ g/cm}^3$. Excellent work!",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "135 ÷ 90 = 1.5",
+          "tutor": "That is a good start — you are using density = mass ÷ volume.\n\nWas there already water in the cylinder before the stone went in? So how much of the 90 cm³ is the stone?",
+          "move": "probe",
+          "met": [
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "physics-series-circuit": {
+      "right": [
+        {
+          "learner": "The total resistance is 5 + 3 = 8 ohms",
+          "tutor": "That is correct. In series, the resistances add up.\n\nNow, which formula links current, voltage and resistance?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "I = V ÷ R",
+          "tutor": "That is the right formula. Now put in the values: $V = 12$ V and $R = 8$ Ω.\n\nWhat do you get when you divide 12 by 8?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "12 ÷ 8 = 1.5 A",
+          "tutor": "Well done! You added the resistances to get 8 Ω, used $I = V \\div R$, and found the current is 1.5 A.",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "12 ÷ 5 = 2.4 A",
+          "tutor": "That uses only one resistor. In series the current has only one path. How many of the resistors must it go through?",
+          "move": "probe",
+          "met": [
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "geography-weather-instruments": {
+      "right": [
+        {
+          "learner": "Rainfall is measured with a rain gauge",
+          "tutor": "That is correct. Now, what instrument measures the push of the air, that is, air pressure?",
+          "move": "probe",
+          "met": [
+            "rain"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "Air pressure with a barometer",
+          "tutor": "Well done. What instrument measures wind speed?",
+          "move": "probe",
+          "met": [
+            "rain",
+            "pressure"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "Wind speed with an anemometer",
+          "tutor": "You have named all three instruments correctly. Well done!",
+          "move": "close",
+          "met": [
+            "rain",
+            "pressure",
+            "wind"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "Rain gauge, barometer and wind vane",
+          "tutor": "You have rainfall and air pressure right. For wind speed, think about what a wind vane actually shows. A wind vane turns to point into the wind. Does that tell you how fast the wind is blowing, or where it comes from?",
+          "move": "probe",
+          "met": [
+            "rain",
+            "pressure"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "geography-rural-urban-migration": {
+      "right": [
+        {
+          "learner": "There are not enough strong people to plough, so less food is grown",
+          "tutor": "That is a good start. You have one problem: fewer strong workers for farming, so less food is grown.\n\nNow think about who is left in the village when young adults move away. What happens to the older people and children who remain?",
+          "move": "probe",
+          "met": [
+            "labour"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "Only old people and children are left and nobody looks after them",
+          "tutor": "You have explained it well: mostly older people and children are left behind, with heavy work to do and fewer people to care for them. That is a second problem.\n\nYou now have two clear problems. Well done!",
+          "move": "close",
+          "met": [
+            "labour",
+            "dependants"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "The towns get overcrowded and there are not enough houses",
+          "tutor": "Those are problems for the town they arrive in. What changes in the village they have left? Think about who stays behind and what work they used to do.",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "history-mutapa-state": {
+      "right": [
+        {
+          "learner": "They controlled the gold and ivory trade and taxed the traders",
+          "tutor": "That is correct. They grew rich by controlling the gold and ivory trade and taxing the Swahili and Portuguese traders.\n\nNow, what is another way the rulers kept their power? Think about the people and chiefs living under their rule.",
+          "move": "probe",
+          "met": [
+            "trade"
+          ],
+          "blocked": [
+            "point tribute"
+          ],
+          "fallback": false
+        },
+        {
+          "learner": "The chiefs under them had to pay tribute",
+          "tutor": "That is correct. The chiefs and areas under their rule paid tribute, which brought wealth and showed loyalty to the ruler.\n\nYou have now explained two things that helped the rulers of the Mutapa state become rich and stay in power. Well done!",
+          "move": "close",
+          "met": [
+            "trade",
+            "tribute"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "They built the stone walls of Great Zimbabwe",
+          "tutor": "Those walls belong to an earlier state further south. What did the Mutapa rulers, further north near the Zambezi, have that other people wanted?\n\nThink about the goods they sold to Swahili and Portuguese traders. What were they?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "history-land-apportionment": {
+      "right": [
+        {
+          "learner": "Africans were not allowed to buy land except in the Native Purchase Areas",
+          "tutor": "That is correct. The Native Purchase Areas were small, so families had very little choice of land.\n\nCan you think of a second way the Act made life harder for African families? Perhaps consider what happened to the reserves where many families lived.",
+          "move": "probe",
+          "met": [
+            "buying"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "The reserves got overcrowded and the soil was finished",
+          "tutor": "Well done! You have given two clear ways the Act made life harder for African families: they could only buy land in small Native Purchase Areas, and the reserves became overcrowded so the soil and grazing were worn out.\n\nThat is a complete answer.",
+          "move": "close",
+          "met": [
+            "buying",
+            "crowding"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "The Pioneer Column came in 1890 and took their cattle",
+          "tutor": "Those events came more than thirty years earlier. What did this law change about where people could live and farm?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "english-metaphor": {
+      "right": [
+        {
+          "learner": "It is a metaphor because it says the bus rank was a beehive without using like or as",
+          "tutor": "That is correct. It is a metaphor, and you have explained it well.\n\nNow, what does the image of a beehive tell us about the bus rank? Think about what bees do in a hive.That is correct. It is a metaphor, and you have explained it well.\n\nNow, what does the image of a beehive tell us about the bus rank? Think about what bees do in a hive.",
+          "move": "probe",
+          "met": [
+            "how",
+            "name"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "It tells us the rank was very crowded and noisy, with people moving everywhere like bees",
+          "tutor": "Well done. You have named the figure of speech and explained what it shows about the bus rank. You are finished with this question.\n\nWould you like to try another one?",
+          "move": "close",
+          "met": [
+            "how",
+            "name",
+            "effect"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "It is a simile",
+          "tutor": "A simile compares two things using 'like' or 'as'. Can you find either word in the sentence?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "english-reported-speech": {
+      "right": [
+        {
+          "learner": "The boy said that he was visiting his grandmother the next day.",
+          "tutor": "Well done! You changed I to he, my to his, am visiting to was visiting, and tomorrow to the next day. Your sentence is complete and correct.\n\nYour move now.",
+          "move": "close",
+          "met": [
+            "pronouns",
+            "tense",
+            "time"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "The boy said that he is visiting his grandmother tomorrow.",
+          "tutor": "That is a good start. You have changed “I” to “he” and “my” to “his”.\n\nThe word “said” puts the sentence in the past. Does your second verb match it? Also, does “tomorrow” still fit when someone is reporting what was said earlier?\n\nYour move now.",
+          "move": "probe",
+          "met": [
+            "pronouns"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "accounts-gross-profit": {
+      "right": [
+        {
+          "learner": "Cost of goods sold is 150 + 600 - 200 = 550 dollars",
+          "tutor": "That part is correct. Now, how do we find gross profit from sales and the cost of goods sold?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "Gross profit = sales - cost of goods sold",
+          "tutor": "That formula is correct. What do you get when you subtract 550 from 900?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "900 - 550 = 350 dollars",
+          "tutor": "Well done! You found the cost of goods sold and then used it to calculate the gross profit. Your answer of US$350 is correct.",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "900 - 600 = 300 dollars",
+          "tutor": "That is not right yet. Did she sell exactly the goods she bought in March? What about the goods on the shelves at the start and at the end? Your move now.",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "accounts-depreciation": {
+      "right": [
+        {
+          "learner": "18 000 - 2 000 = 16 000 dollars to write off",
+          "tutor": "That is correct. The van will lose US$16 000 of its value over its useful life.\n\nWhat is the depreciation for one year if you spread that US$16 000 over 5 years?",
+          "move": "probe",
+          "met": [
+            "M1"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "16 000 ÷ 5 = 3 200 dollars a year",
+          "tutor": "Well done. The van loses US$3 200 in value each year.\n\nHow much has it lost after 2 years, and what is its book value then?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "18 000 - 6 400 = 11 600 dollars",
+          "tutor": "Excellent work! You have found the book value correctly: US$11 600. You worked through each step clearly — the amount to write off, the yearly depreciation, and the value after 2 years.",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "18 000 ÷ 5 = 3 600 a year so 18 000 - 7 200 = 10 800",
+          "tutor": "At the end of 5 years, is the van worth nothing at all? So how much value does it lose altogether?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "computing-input-output": {
+      "right": [
+        {
+          "learner": "The barcode scanner is input and the receipt printer is output",
+          "tutor": "Well done — those two are correct.\n\nNow think about the touch screen. An ordinary screen only shows things. What else can the cashier do with this one?",
+          "move": "probe",
+          "met": [
+            "scanner",
+            "printer"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "The touch screen is both because it shows the prices and also takes in what you press",
+          "tutor": "That is exactly right. You have answered all three parts with clear reasons. Well done!",
+          "move": "close",
+          "met": [
+            "scanner",
+            "printer",
+            "screen"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "The scanner is input, the printer is output and the touch screen is output because it is a screen",
+          "tutor": "That first part is right.\n\nAn ordinary screen only shows things. What else can the cashier do with this one?",
+          "move": "probe",
+          "met": [
+            "scanner",
+            "printer"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    },
+    "computing-trace-loop": {
+      "right": [
+        {
+          "learner": "n = 1 is odd so total is 1, n = 2 is even so total is 1 + 2 = 3",
+          "tutor": "That is exactly right. You have the totals for n = 1 and n = 2.\n\nWhat is total after n = 3?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "n = 3: 3 + 9 = 12, n = 4: 12 + 4 = 16",
+          "tutor": "Well done. You have the totals for n = 1, 2, 3 and 4.\n\nWhat is total after n = 5, and what does the program output?",
+          "move": "probe",
+          "met": [
+            "M1",
+            "M2"
+          ],
+          "blocked": [],
+          "fallback": false
+        },
+        {
+          "learner": "n = 5: 16 + 25 = 41",
+          "tutor": "Excellent work! You traced every step correctly: 1, 3, 12, 16, and finally 41. The program outputs 41.\n\nWell done!",
+          "move": "close",
+          "met": [
+            "M1",
+            "M2",
+            "A1"
+          ],
+          "blocked": [],
+          "fallback": false
+        }
+      ],
+      "wrong": [
+        {
+          "learner": "1 + 4 + 9 + 16 + 25 = 55",
+          "tutor": "Look at what the program does when n is 2. Is 2 odd or even, so which rule does it follow? What does it add to total then?Look at what the program does when n is 2. Is 2 odd or even, so which rule does it follow? What does it add to total then?",
+          "move": "probe",
+          "met": [],
+          "blocked": [],
+          "fallback": false
+        }
+      ]
+    }
+  }
+}

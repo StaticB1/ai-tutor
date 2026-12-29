@@ -23,4 +23,4 @@ No new dependency without Blessing's approval and a checked registry page. `.npm
 
 ## Tests
 
-`npm test` (unit, fake model). `npm run eval` calls the real models and needs `TUTOR_API_KEY`. The leak test on all 21 questions needs `--testTimeout=1800000`.
+`npm test` (unit, fake model). `npm run eval` calls the real models and needs `TUTOR_API_KEY`. The leak test on all 40 questions needs `--testTimeout=3600000`; `TUTOR_ITEMS=id,id` with `TUTOR_EVAL_PART=name` runs a part of it, so parts can go side by side.

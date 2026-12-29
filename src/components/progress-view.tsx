@@ -15,6 +15,7 @@ interface Meta {
 }
 
 const GO_BACK_SHOWN = 3;
+const FINISHED_SHOWN = 10;
 
 export function ProgressView({ items, subjects }: { items: Meta[]; subjects: string[] }) {
   const finished = useStore(store.finished);
@@ -22,6 +23,7 @@ export function ProgressView({ items, subjects }: { items: Meta[]; subjects: str
   const streak = useStore(store.streak);
   const goBack = useStore(() => goBackList(store.finished(), items.map((i) => i.id), Date.now()));
   const [showAll, setShowAll] = useState(false);
+  const [allDone, setAllDone] = useState(false);
   const ready = Boolean(finished && open && goBack && streak !== null);
 
   // The sections are drawn after the phone's saved work is read, too late for the browser to find the link's target itself.
@@ -165,8 +167,8 @@ export function ProgressView({ items, subjects }: { items: Meta[]; subjects: str
             Nothing yet. <Link href="/">Pick your first question.</Link>
           </p>
         ) : (
-          <ul className="card divide-y divide-paper-3 overflow-hidden">
-            {done.map((f) => {
+          <ul id="finished-list" className="card divide-y divide-paper-3 overflow-hidden">
+            {(allDone ? done : done.slice(0, FINISHED_SHOWN)).map((f) => {
               const it = items.find((i) => i.id === f.itemId);
               const row = (
                 <span className="flex-1 min-w-0 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -193,6 +195,11 @@ export function ProgressView({ items, subjects }: { items: Meta[]; subjects: str
               );
             })}
           </ul>
+        )}
+        {done.length > FINISHED_SHOWN && (
+          <button type="button" className="btn btn-secondary w-full sm:w-auto" aria-expanded={allDone} aria-controls="finished-list" onClick={() => setAllDone((all) => !all)}>
+            {allDone ? "Show fewer" : `Show all ${done.length}`}
+          </button>
         )}
         {hints > 0 && (
           <p className="text-sm text-muted">

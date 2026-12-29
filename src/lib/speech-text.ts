@@ -75,6 +75,7 @@ function plainSymbols(s: string): string {
       .replace(/\s*÷\s*/g, " divided by ")
       .replace(/\s*×\s*/g, " times ")
       .replace(/\s*\+\s*(?=[\w(])/g, " plus ")
+      .replace(/\bg\s?\/\s?cm³/g, "grams per cubic centimetre")
       .replace(/²/g, " squared")
       .replace(/³/g, " cubed")
       .replace(/√\s*/g, " the square root of ")
@@ -92,6 +93,11 @@ function plainSymbols(s: string): string {
       .replace(new RegExp(String.raw`(${NUMBER})\s?cm\b`, "g"), "$1 centimetres")
       .replace(new RegExp(String.raw`(${NUMBER})\s?mm\b`, "g"), "$1 millimetres")
       .replace(new RegExp(String.raw`(${NUMBER})\s?kg\b`, "g"), "$1 kilograms")
+      .replace(new RegExp(String.raw`(${NUMBER})\s?Ω`, "g"), "$1 ohms")
+      .replace(new RegExp(String.raw`(${NUMBER})\s+g\b`, "g"), "$1 grams")
+      .replace(new RegExp(String.raw`(${NUMBER})\s+V\b`, "g"), "$1 volts")
+      // A is amps only where the sentence stops or pauses after it, so "In 1896 A ..." is left alone
+      .replace(new RegExp(String.raw`(${NUMBER})\s+A(?=[.,;?!]|$)`, "g"), "$1 amps")
       // m and h need a space before them, so 3m and 2h in algebra stay as they are
       .replace(new RegExp(String.raw`(${NUMBER})\s+m\b`, "g"), "$1 metres")
       .replace(new RegExp(String.raw`(${NUMBER})\s+h\b`, "g"), "$1 hours")

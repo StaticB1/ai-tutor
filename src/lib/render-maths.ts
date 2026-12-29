@@ -35,6 +35,8 @@ export function renderInline(src: string): string {
 function prose(s: string): string {
   return escapeHtml(s)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    // 18 000 and 40 cm³ stay on one line
+    .replace(/(\d) (?=\d{3}(?!\d)|(?:[ckm]?m[²³]?|km\/h|g|kg|V|A|Ω|N|J)(?![\w']))/g, "$1\u00a0")
     .replace(/\n/g, "<br>");
 }
 

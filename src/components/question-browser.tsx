@@ -19,6 +19,9 @@ export interface BrowserItem {
   questionHtml: string;
 }
 
+const PHONE_SHOWN = 6;
+const WIDE_SHOWN = 12;
+
 const NO_FINISHED: ReturnType<typeof store.finished> = {};
 const NO_OPEN: ReturnType<typeof store.openSessions> = [];
 
@@ -41,10 +44,12 @@ export function QuestionBrowser({ items, subjects, levels }: { items: BrowserIte
         (!subject || i.subject === subject) &&
         (!level || i.level === level) &&
         (!hideDone || !finished[i.id]) &&
-        (!q || `${i.subject} ${i.topic} ${i.level} ${i.questionHtml.replace(/<[^>]+>/g, " ")}`.toLowerCase().includes(q)),
+        (!q || `${i.subject} ${i.topic} ${i.level} ${i.questionHtml.replace(/<[^>]+>/g, " ").replace(/\u00a0/g, " ")}`.toLowerCase().includes(q)),
     );
   }, [items, subject, level, query, hideDone, finished]);
-  const mobileShown = useMemo(() => (showAll ? shown : spreadQuestions(shown, subjects, 6)), [showAll, shown, subjects]);
+  const mobileShown = useMemo(() => (showAll ? shown : spreadQuestions(shown, subjects, PHONE_SHOWN)), [showAll, shown, subjects]);
+  // Larger screens: subjects in turn, so the first cards are a mix and "Show all" only adds more below them.
+  const wideShown = useMemo(() => spreadQuestions(shown, subjects, showAll ? shown.length : WIDE_SHOWN), [showAll, shown, subjects]);
   const mobileGroups = useMemo(() => groupQuestions(mobileShown, subjects), [mobileShown, subjects]);
 
   function surprise() {
@@ -169,7 +174,7 @@ export function QuestionBrowser({ items, subjects, levels }: { items: BrowserIte
                 </ul>
               </div>
             ))}
-            {shown.length > 6 && (
+            {shown.length > PHONE_SHOWN && (
               <button type="button" className="btn btn-secondary w-full" aria-expanded={showAll} onClick={() => setShowAll((open) => !open)}>
                 {showAll ? "Show fewer" : `Show all ${shown.length} questions`}
               </button>
@@ -177,7 +182,7 @@ export function QuestionBrowser({ items, subjects, levels }: { items: BrowserIte
           </div>
 
           <ul className="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {shown.map((i) => {
+            {wideShown.map((i) => {
               const done = finished[i.id];
               const going = !done && openIds.has(i.id);
               return (
@@ -212,6 +217,13 @@ export function QuestionBrowser({ items, subjects, levels }: { items: BrowserIte
               );
             })}
           </ul>
+          {shown.length > WIDE_SHOWN && (
+            <div className="hidden sm:flex justify-center">
+              <button type="button" className="btn btn-secondary" aria-expanded={showAll} onClick={() => setShowAll((open) => !open)}>
+                {showAll ? "Show fewer" : `Show all ${shown.length} questions`}
+              </button>
+            </div>
+          )}
         </>
       )}
       <p className="text-sm text-muted">These are sample questions written for this demo, not past exam papers.</p>

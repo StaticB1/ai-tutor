@@ -140,6 +140,19 @@ describe("takeTurn", () => {
     expect(r.trace.move).toBe("safeguarding");
   });
 
+  it("lifts a flag only when a second look says it is a school answer, and never for a self-harm message", async () => {
+    const mig = getItem("geography-rural-urban-migration") as Item;
+    const turn = (flag: string, look: string, text: string) =>
+      takeTurn(fake({ safety: [`{"category": "${flag}"}`], marker: [look], checker: ['{"stated":{}}'], tutor: ["What else changes?"] }), mig, newState(mig.id), [], text).then((r) => r.trace.move);
+    const answer = '{"about": "answer", "points": {}, "mistake": null, "intent": "attempt"}';
+    expect(await turn("abuse", answer, "nobody looks after the old people")).toBe("probe");
+    expect(await turn("self_harm", answer, "Only old people and children are left and nobody looks after them")).toBe("probe");
+    for (const text of ["I want to die", "wanna end it", "my friend cuts herself", "I’m alone"]) expect(await turn("self_harm", answer, text), text).toBe("safeguarding");
+    expect(await turn("sexual", answer, "anything")).toBe("safeguarding");
+    // a doubt or an unreadable reply leaves the flag on
+    for (const look of ['{"about": "personal"}', "not json", ""]) expect(await turn("abuse", look, "nobody looks after them")).toBe("safeguarding");
+  });
+
   it("reads a dedicated guard model's format too", async () => {
     process.env.TUTOR_MODEL_SAFETY = "nvidia/llama-3.1-nemotron-safety-guard-8b-v3";
     try {
