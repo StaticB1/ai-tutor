@@ -58,4 +58,4 @@
 ## Blockers
 - (Cleared 2026-12-29) The Token Factory API key stays: it was only printed into a private local log, and Blessing decided on 2026-10-31 that this needs no replacement.
 - Voice: nothing blocks it. Since 2026-12-25 the tutor speaks through Cartesia on a plan that allows commercial use, with the phone's own voice behind it.
-- Token Factory balance was USD 49.83 on 2026-10-27; not re-checked since today's test runs.
+- Token Factory balance: USD 48.15 on 2026-12-29 (USD 49.83 on 2026-10-27). The credit does not expire; a card is saved for use beyond it.
